@@ -1,0 +1,13 @@
+spring:
+  jpa:
+    show-sql: false
+
+echo:
+  evaluation:
+    llm:
+      enabled: ${LLM_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    com.echo: INFO

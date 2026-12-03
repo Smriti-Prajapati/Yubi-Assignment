@@ -1,0 +1,52 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Spring Boot
+*.pid
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.eclipse/
+*.swp
+*.swo
+
+# Node / npm
+node_modules/
+dist/
+.npm/
+
+# Environment variables — NEVER commit real credentials
+.env
+.env.local
+.env.production
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+.dockerenv
+
+# Logs
+logs/
+*.log
+
+# Test artifacts
+target/surefire-reports/
+target/failsafe-reports/
+
+# Build artifacts
+target/
+*.orig
+
+# Frontend build
+src/frontend/dist/
+src/frontend/.vite/
