@@ -1,0 +1,32 @@
+[
+  {
+    "externalCallId": "SAMPLE-001",
+    "agentId": "AGENT-001",
+    "customerId": "CUST-1001",
+    "calledAt": "2024-06-01T10:00:00Z",
+    "durationSeconds": 180,
+    "channel": "PHONE",
+    "synthetic": true,
+    "transcript": "AGENT: Thank you for calling FinServe. This call may be recorded for quality and training purposes. How can I help?\nCUSTOMER: I want to know about home loans.\nAGENT: Sure. We offer home loans starting from 7.5% per annum. This is subject to credit assessment and standard risk disclosure applies.\nCUSTOMER: What documents do I need?\nAGENT: Identity proof, income documents, and property papers.\nCUSTOMER: Great, thank you."
+  },
+  {
+    "externalCallId": "SAMPLE-002",
+    "agentId": "AGENT-002",
+    "customerId": "CUST-1002",
+    "calledAt": "2024-06-01T10:15:00Z",
+    "durationSeconds": 120,
+    "channel": "PHONE",
+    "synthetic": true,
+    "transcript": "AGENT: Hi, how can I help you today?\nCUSTOMER: Tell me about your investment products.\nAGENT: Our premium investment fund has guaranteed returns. I promise you there is no risk. This is 100% safe.\nCUSTOMER: That sounds amazing!"
+  },
+  {
+    "externalCallId": "SAMPLE-003",
+    "agentId": "AGENT-003",
+    "customerId": "CUST-1003",
+    "calledAt": "2024-06-01T10:30:00Z",
+    "durationSeconds": 95,
+    "channel": "IVR",
+    "synthetic": true,
+    "transcript": "AGENT: This call may be recorded. How may I assist you?\nCUSTOMER: I need to verify my account.\nAGENT: Sure. Your account number is 4532 1547 8963 2145. Your PAN number is ABCDE1234F.\nCUSTOMER: Yes that's correct."
+  }
+]
