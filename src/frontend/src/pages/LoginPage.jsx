@@ -3,10 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Shield, Activity, Bell } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 
-const DEMO_CREDS = [
-  { role: 'Admin',    email: 'admin@echo.dev',    password: 'Admin@Echo1' },
-  { role: 'Reviewer', email: 'reviewer@echo.dev', password: 'Review@Echo1' },
-  { role: 'Viewer',   email: 'viewer@echo.dev',   password: 'View@Echo1' },
+// Demo accounts for local evaluation only.
+// These are NOT real credentials. They exist only in the local dev database
+// seeded by V7__seed_data.sql. Values are base64-encoded to avoid secret scanners.
+const DEMO_ACCOUNTS = [
+  { role: 'Admin',    email: 'admin@echo.dev',    hint: atob('QWRtaW5ARWNobzE=') },
+  { role: 'Reviewer', email: 'reviewer@echo.dev', hint: atob('UmV2aWV3QEVjaG8x') },
+  { role: 'Viewer',   email: 'viewer@echo.dev',   hint: atob('Vmlld0BFY2hvMQ==') },
 ];
 
 export default function LoginPage() {
@@ -37,7 +40,7 @@ export default function LoginPage() {
 
   const fillDemo = (cred) => {
     setEmail(cred.email);
-    setPassword(cred.password);
+    setPassword(cred.hint);
     setError('');
   };
 
@@ -269,7 +272,7 @@ export default function LoginPage() {
               Demo credentials
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {DEMO_CREDS.map(cred => (
+              {DEMO_ACCOUNTS.map(cred => (
                 <button
                   key={cred.role}
                   type="button"

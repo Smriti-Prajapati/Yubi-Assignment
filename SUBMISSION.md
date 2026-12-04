@@ -3,7 +3,7 @@
 **Project Name:** Echo
 **Candidate Name:** Smriti Prajapati
 **Institution & Roll Identifier:** [College Name | Roll Number]
-**GitHub Repository:** https://github.com/Smriti-Prajapati/Echo
+**GitHub Repository:** https://github.com/Smriti-Prajapati/Yubi-Assignment
 **Target Commit Hash:** Supplied separately to the campus coordinator; corresponds to the submitted repository commit.
 
 ---

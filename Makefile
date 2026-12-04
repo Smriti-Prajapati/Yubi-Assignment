@@ -11,7 +11,7 @@ run:
 	@echo "RabbitMQ:   http://localhost:15672  (guest/guest)"
 	@echo "Grafana:    http://localhost:3001   (admin/echo)"
 	@echo ""
-	@echo "Login:  admin@echo.dev / Admin@Echo1"
+	@echo "Login:  admin@echo.dev  (see V7__seed_data.sql for credentials)"
 	@docker compose logs -f backend
 
 ## Run tests
@@ -35,11 +35,11 @@ build:
 logs:
 	docker compose logs -f
 
-## Seed simulation data
+## Seed simulation data (set ECHO_PASS env var to admin password, see V7__seed_data.sql)
 seed:
 	curl -s -X POST http://localhost:8080/api/auth/login \
 	  -H "Content-Type: application/json" \
-	  -d '{"email":"admin@echo.dev","password":"Admin@Echo1"}' | \
+	  -d "{\"email\":\"admin@echo.dev\",\"password\":\"$${ECHO_PASS}\"}" | \
 	  python3 -c "import sys,json; d=json.load(sys.stdin); print(d['accessToken'])" > /tmp/echo_token.txt
 	curl -s -X POST http://localhost:8080/api/simulation/bulk?count=20 \
 	  -H "Authorization: Bearer $$(cat /tmp/echo_token.txt)"

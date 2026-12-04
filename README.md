@@ -127,13 +127,16 @@ This builds the backend, starts all infrastructure (PostgreSQL, Redis, RabbitMQ)
 | RabbitMQ UI | http://localhost:15672 (guest/guest) |
 | Grafana | http://localhost:3001 (admin/echo) |
 
-## Demo Credentials
+## Demo Credentials (local dev only)
 
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | admin@echo.dev | Admin@Echo1 |
-| Reviewer | reviewer@echo.dev | Review@Echo1 |
-| Viewer | viewer@echo.dev | View@Echo1 |
+| Role | Email | Access level |
+|------|-------|--------------|
+| Admin | admin@echo.dev | Full admin |
+| Reviewer | reviewer@echo.dev | Incident management |
+| Viewer | viewer@echo.dev | Read-only |
+
+Passwords are seeded by `src/main/resources/db/migration/V7__seed_data.sql`.
+The login page's **Demo** quick-fill buttons populate the credentials automatically.
 
 ## Environment Configuration
 

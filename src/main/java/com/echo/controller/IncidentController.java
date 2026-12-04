@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
 
@@ -22,12 +23,14 @@ public class IncidentController {
 
     private final IncidentService incidentService;
 
+    @Transactional(readOnly = true)
     @GetMapping
     public ResponseEntity<Page<IncidentResponse>> list(
             @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(incidentService.listIncidents(pageable));
     }
 
+    @Transactional(readOnly = true)
     @GetMapping("/{id}")
     public ResponseEntity<IncidentResponse> get(@PathVariable Long id) {
         return ResponseEntity.ok(incidentService.getIncident(id));
@@ -58,3 +61,4 @@ public class IncidentController {
         return ResponseEntity.ok(incidentService.addNote(id, body.get("note"), userDetails.getUsername()));
     }
 }
+

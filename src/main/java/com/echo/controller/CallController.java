@@ -12,6 +12,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -27,17 +28,20 @@ public class CallController {
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(callService.ingest(request));
     }
 
+    @Transactional(readOnly = true)
     @GetMapping
     public ResponseEntity<Page<CallResponse>> list(
             @PageableDefault(size = 20, sort = "createdAt") Pageable pageable) {
         return ResponseEntity.ok(callService.listCalls(pageable));
     }
 
+    @Transactional(readOnly = true)
     @GetMapping("/{id}")
     public ResponseEntity<CallResponse> get(@PathVariable Long id) {
         return ResponseEntity.ok(callService.getCall(id));
     }
 
+    @Transactional(readOnly = true)
     @GetMapping("/{id}/evaluations")
     public ResponseEntity<List<EvaluationResponse>> evaluations(@PathVariable Long id) {
         return ResponseEntity.ok(callService.getEvaluations(id));
@@ -48,3 +52,4 @@ public class CallController {
         return ResponseEntity.ok(callService.reprocess(id));
     }
 }
+

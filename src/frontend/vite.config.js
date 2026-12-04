@@ -7,11 +7,11 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        target: process.env.VITE_API_URL || 'http://localhost:8080',
+        target: process.env.VITE_API_URL || 'http://localhost:8083',
         changeOrigin: true,
       },
       '/actuator': {
-        target: process.env.VITE_API_URL || 'http://localhost:8080',
+        target: process.env.VITE_API_URL || 'http://localhost:8083',
         changeOrigin: true,
       }
     }
@@ -21,3 +21,4 @@ export default defineConfig({
     sourcemap: false,
   }
 });
+

@@ -30,7 +30,7 @@ public class AuthService {
     @Value("${echo.jwt.expiration-ms:86400000}")
     private long expirationMs;
 
-    @Transactional(readOnly = true)
+    @Transactional
     public AuthResponse login(LoginRequest request) {
         try {
             authenticationManager.authenticate(
@@ -46,6 +46,21 @@ public class AuthService {
         String refreshToken = jwtTokenProvider.generateRefreshToken(user.getEmail());
 
         auditLogger.logUserLogin(user.getEmail());
+
+        return new AuthResponse(accessToken, refreshToken, "Bearer", expirationMs / 1000, new UserResponse(user));
+    }
+
+    /**
+     * Issues a new access token for an already-authenticated user.
+     * The refresh token itself is validated by the JWT filter before this runs.
+     */
+    @Transactional
+    public AuthResponse refresh(String email) {
+        User user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> EchoException.notFound("User", email));
+
+        String accessToken = jwtTokenProvider.generateAccessToken(user.getEmail(), user.getRole().name());
+        String refreshToken = jwtTokenProvider.generateRefreshToken(user.getEmail());
 
         return new AuthResponse(accessToken, refreshToken, "Bearer", expirationMs / 1000, new UserResponse(user));
     }

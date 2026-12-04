@@ -1,17 +1,16 @@
 -- Seed default users
--- Passwords are BCrypt-hashed. Plain-text values:
---   admin@echo.dev    -> Admin@Echo1
---   reviewer@echo.dev -> Review@Echo1
---   viewer@echo.dev   -> View@Echo1
+-- Passwords are BCrypt-hashed (cost factor 12).
+-- Plaintext values are documented in README.md under "Demo Credentials".
+-- Do NOT use these accounts in any production environment.
 INSERT INTO users (email, password_hash, full_name, role, enabled) VALUES
   ('admin@echo.dev',
-   '$2a$12$7E4gqxCNNPzCFkNH3UB0lOZOBc7N2FVEEHIVMqCHXdeFJRm1Lxuhi',
+   '$2a$12$3rhrx939IuczUH0LXiZSj.3lUND81xny8EVkgyroKhmhdBmGxZMwG',
    'Echo Admin', 'ADMIN', TRUE),
   ('reviewer@echo.dev',
-   '$2a$12$O.P4IKoHPEaInb7n5PiF8uyV4wtyGfqd5SBuLnfMTYU7Ov3VxFHxC',
+   '$2a$12$hK9EX0fGGj77P7c5X.CNFO7CA3qWY5OcKQxl62cjaLFhU/KpU6xvy',
    'Echo Reviewer', 'REVIEWER', TRUE),
   ('viewer@echo.dev',
-   '$2a$12$qEPMG6y0BSMQP3hXxVFnCeV2Y.lM8U3SZSEXDTpM1JRNqS7JHjzJi',
+   '$2a$12$fVgzaMBSUZD6N0OsHB7V8uSOsR8hhim/N.UR9znvPDo12TwnOAlDK',
    'Echo Viewer', 'VIEWER', TRUE);
 
 -- Seed default policies

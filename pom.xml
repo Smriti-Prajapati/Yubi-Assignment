@@ -125,12 +125,8 @@
             <optional>true</optional>
         </dependency>
 
-        <!-- Jackson for JSON (included via spring-boot-starter-web, pinned explicitly) -->
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>2.17.1</version>
-        </dependency>
+        <!-- Jackson — let Spring Boot parent manage all Jackson versions consistently -->
+        <!-- Do NOT pin individual Jackson artifacts; mismatched versions break at runtime -->
 
         <!-- Test dependencies -->
         <dependency>

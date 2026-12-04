@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,6 +20,7 @@ public class ViolationController {
     private final ViolationRepository violationRepository;
 
     @GetMapping
+    @Transactional(readOnly = true)
     public ResponseEntity<Page<ViolationResponse>> list(
             @PageableDefault(size = 20) Pageable pageable) {
         return ResponseEntity.ok(
@@ -26,6 +28,7 @@ public class ViolationController {
     }
 
     @GetMapping("/{id}")
+    @Transactional(readOnly = true)
     public ResponseEntity<ViolationResponse> get(@PathVariable Long id) {
         Violation violation = violationRepository.findById(id)
                 .orElseThrow(() -> EchoException.notFound("Violation", id));
