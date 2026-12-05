@@ -5,6 +5,8 @@ import {
   IconSignOut, IconCaretDown, IconShieldWarning, IconWarning,
   IconInfo, IconX, IconCheckAll, IconCaretRight,
 } from './Icons.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
+import api from '../services/api.js';
 const ROUTE_LABELS = {
   '/':           'Dashboard',
   '/calls':      'Call Monitoring',
