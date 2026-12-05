@@ -1,10 +1,9 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { Plus, X, ChevronDown, ChevronUp, ToggleLeft, ToggleRight } from 'lucide-react';
+﻿import React, { useEffect, useState, useCallback } from 'react';
 import api from '../services/api.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useRole } from '../context/RoleContext.jsx';
-
+import { IconX, IconCaretDown, IconCheckCircle, IconPlus } from '../components/Icons.jsx';
 const SEVERITY_OPTIONS = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
 const EMPTY_FORM = { code: '', name: '', description: '', severity: 'MEDIUM', ruleType: 'LLM', ruleContent: '', enabled: true };
 
@@ -52,7 +51,7 @@ function CreatePolicyModal({ onClose, onCreated }) {
       <div style={{ background: '#fff', borderRadius: 'var(--radius-lg)', width: 480, padding: 28, boxShadow: '0 20px 60px rgba(0,0,0,0.2)', animation: 'fadeIn 0.2s ease', maxHeight: '90vh', overflowY: 'auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
           <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Create Policy</h3>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)' }}><X size={18} /></button>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)' }}><IconX size={18} /></button>
         </div>
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {field('Policy Code *', 'code', 'text', 'e.g. POL-001')}
@@ -63,7 +62,7 @@ function CreatePolicyModal({ onClose, onCreated }) {
               value={form.description}
               onChange={e => set('description', e.target.value)}
               rows={3}
-              placeholder="Policy description…"
+              placeholder="Policy descriptionâ€¦"
               style={{ padding: '9px 12px', border: '1px solid var(--color-border)', borderRadius: 8, fontSize: '0.875rem', resize: 'vertical', fontFamily: 'var(--font-sans)' }}
             />
           </div>
@@ -89,7 +88,7 @@ function CreatePolicyModal({ onClose, onCreated }) {
               value={form.ruleContent}
               onChange={e => set('ruleContent', e.target.value)}
               rows={3}
-              placeholder="Rule definition or prompt…"
+              placeholder="Rule definition or promptâ€¦"
               style={{ padding: '9px 12px', border: '1px solid var(--color-border)', borderRadius: 8, fontSize: '0.875rem', resize: 'vertical', fontFamily: 'var(--font-sans)' }}
             />
           </div>
@@ -101,7 +100,7 @@ function CreatePolicyModal({ onClose, onCreated }) {
           <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
             <button type="button" onClick={onClose} style={{ flex: 1, padding: '10px', background: 'var(--color-light-grey)', border: '1px solid var(--color-border)', borderRadius: 8, fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
             <button type="submit" disabled={loading} style={{ flex: 1, padding: '10px', background: loading ? '#ccc' : 'var(--color-coral)', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer' }}>
-              {loading ? 'Creating…' : 'Create Policy'}
+              {loading ? 'Creatingâ€¦' : 'Create Policy'}
             </button>
           </div>
         </form>
@@ -133,8 +132,8 @@ function VersionsRow({ policyId }) {
               {versions.map((v, i) => (
                 <div key={v.id || i} style={{ display: 'flex', gap: 16, fontSize: '0.82rem', alignItems: 'center', padding: '6px 12px', background: '#fff', borderRadius: 6, border: '1px solid var(--color-border)' }}>
                   <span style={{ fontWeight: 700, color: 'var(--color-coral)' }}>v{v.version || v.versionNumber || i + 1}</span>
-                  <span style={{ color: 'var(--color-muted)' }}>{v.createdAt ? new Date(v.createdAt).toLocaleDateString() : '—'}</span>
-                  <span style={{ color: 'var(--color-navy)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v.ruleContent || v.description || '—'}</span>
+                  <span style={{ color: 'var(--color-muted)' }}>{v.createdAt ? new Date(v.createdAt).toLocaleDateString() : 'â€”'}</span>
+                  <span style={{ color: 'var(--color-navy)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v.ruleContent || v.description || 'â€”'}</span>
                 </div>
               ))}
             </div>
@@ -203,7 +202,7 @@ export default function PoliciesPage() {
             onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-coral-hover)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'var(--color-coral)')}
           >
-            <Plus size={16} /> New Policy
+            <IconPlus size={16} /> New Policy
           </button>
         )}
       </div>
@@ -215,7 +214,7 @@ export default function PoliciesPage() {
           borderRadius: 8, padding: '10px 14px',
           fontSize: '0.82rem', color: '#795548',
         }}>
-          Read-only view — contact Admin to modify policies
+          Read-only view â€” contact Admin to modify policies
         </div>
       )}
 
@@ -268,7 +267,7 @@ export default function PoliciesPage() {
                               if (cfg?.type && labels[cfg.type]) return labels[cfg.type];
                             } catch {}
                           }
-                          return policy.ruleType || '—';
+                          return policy.ruleType || 'â€”';
                         })()}
                       </td>
                       <td style={{ padding: '12px 16px' }}>
@@ -301,7 +300,7 @@ export default function PoliciesPage() {
                                 transition: 'all var(--transition)',
                               }}
                             >
-                              {policy.enabled ? <ToggleLeft size={14} /> : <ToggleRight size={14} />}
+                              {policy.enabled ? <IconX size={14} /> : <IconCheckCircle size={14} />}
                               {policy.enabled ? 'Disable' : 'Enable'}
                             </button>
                           )}
@@ -309,7 +308,7 @@ export default function PoliciesPage() {
                             onClick={() => setExpandedId(id => id === policy.id ? null : policy.id)}
                             style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '5px 10px', border: '1px solid var(--color-border)', borderRadius: 8, background: 'none', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 600, color: 'var(--color-muted)' }}
                           >
-                            Versions {expandedId === policy.id ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                            Versions {expandedId === policy.id ? <IconCaretDown size={13} /> : <IconCaretDown size={13} />}
                           </button>
                         </div>
                       </td>
@@ -327,3 +326,4 @@ export default function PoliciesPage() {
     </div>
   );
 }
+

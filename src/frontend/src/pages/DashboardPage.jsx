@@ -1,9 +1,5 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import {
-  PhoneCall, AlertTriangle, ShieldAlert, CheckCircle, Clock, TrendingUp,
-  FileWarning, Users, Info,
-} from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, Legend,
@@ -14,8 +10,8 @@ import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { useRole } from '../context/RoleContext.jsx';
-
-// Static week data — labelled clearly as sample
+import { IconLock, IconTimer, IconX, IconCheckCircle, IconViolations, IconCalls, IconInfo, IconTrendUp, IconWarning } from '../components/Icons.jsx';
+// Static week data â€” labelled clearly as sample
 const WEEK_DATA = [
   { day: 'Mon', calls: 42 },
   { day: 'Tue', calls: 68 },
@@ -33,7 +29,7 @@ const PIE_COLORS = {
   LOW:      '#2E7D32',
 };
 
-// ── Shared helpers ────────────────────────────────────────────────────────────
+// â”€â”€ Shared helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function SectionTitle({ children }) {
   return (
@@ -66,7 +62,7 @@ function InfoNote({ children }) {
       borderRadius: 'var(--radius-sm)', padding: '10px 14px',
       fontSize: '0.82rem', color: '#1565C0',
     }}>
-      <Info size={15} style={{ flexShrink: 0, marginTop: 1 }} />
+      <IconInfo size={15} style={{ flexShrink: 0, marginTop: 1 }} />
       <span>{children}</span>
     </div>
   );
@@ -126,7 +122,7 @@ function SeverityPieChart({ data }) {
   );
 }
 
-// ── Admin Dashboard ───────────────────────────────────────────────────────────
+// â”€â”€ Admin Dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -170,36 +166,36 @@ function AdminDashboard() {
         {
           title: 'Total Calls',
           value: overview.totalCalls ?? 0,
-          icon: PhoneCall, color: '#1565C0', trend: 'up',
+          icon: IconPhone, color: '#1565C0', trend: 'up',
         },
         {
           title: 'Evaluated',
           value: overview.evaluatedCalls ?? 0,
-          icon: CheckCircle, color: '#2E7D32', trend: 'up',
+          icon: IconCheckCircle, color: '#2E7D32', trend: 'up',
         },
         {
           title: 'Violations',
           value: overview.totalViolations ?? 0,
-          icon: AlertTriangle, color: '#E65100', trend: null,
+          icon: IconWarning, color: '#E65100', trend: null,
           subtitle: 'one call can have multiple',
         },
         {
           title: 'Critical Incidents',
           value: overview.activeCriticalIncidents ?? 0,
-          icon: ShieldAlert, color: '#C62828', trend: 'down',
+          icon: IconShieldWarning, color: '#C62828', trend: 'down',
         },
         {
           title: 'Compliance Rate',
-          value: overview.complianceRate != null ? `${overview.complianceRate}%` : '—',
-          icon: TrendingUp, color: '#2E7D32', trend: 'up',
+          value: overview.complianceRate != null ? `${overview.complianceRate}%` : 'â€”',
+          icon: IconTrendUp, color: '#2E7D32', trend: 'up',
           subtitle: 'of evaluated calls passed',
         },
         {
           title: 'Avg Eval Time',
           value: overview.avgEvaluationMs != null
             ? `${Math.round(overview.avgEvaluationMs)}ms`
-            : '—',
-          icon: Clock, color: 'var(--color-coral)',
+            : 'â€”',
+          icon: IconTimer, color: 'var(--color-coral)',
           subtitle: 'per call evaluation (ms)',
         },
       ]
@@ -210,7 +206,7 @@ function AdminDashboard() {
       <div>
         <h1 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: 4 }}>Dashboard</h1>
         <p style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>
-          Real-time compliance monitoring — Admin view
+          Real-time compliance monitoring â€” Admin view
         </p>
       </div>
 
@@ -238,7 +234,7 @@ function AdminDashboard() {
               <XAxis dataKey="day" tick={{ fontSize: 11, fill: 'var(--color-muted)' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fill: 'var(--color-muted)' }} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={{ borderRadius: 8, border: '1px solid var(--color-border)', fontSize: 12 }} />
-              <Area type="monotone" dataKey="calls" stroke="var(--color-coral)" strokeWidth={2}
+              <Area type="monotone" dataKey="calls" stroke="var(--color-coral)" weight="regular"
                     fill="url(#callsGradient)" dot={{ r: 3, fill: 'var(--color-coral)', strokeWidth: 0 }} />
             </AreaChart>
           </ResponsiveContainer>
@@ -251,7 +247,7 @@ function AdminDashboard() {
 
       {/* System note */}
       <InfoNote>
-        427 calls, 757 violations — multiple violations per call is expected behavior. Each call is evaluated against all active policies.
+        427 calls, 757 violations â€” multiple violations per call is expected behavior. Each call is evaluated against all active policies.
       </InfoNote>
 
       {/* Recent Incidents */}
@@ -269,7 +265,7 @@ function AdminDashboard() {
             onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-light-grey)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'none')}
           >
-            View all →
+            View all â†’
           </button>
         </div>
 
@@ -318,10 +314,10 @@ function AdminDashboard() {
                     <td style={{ padding: '12px 16px' }}><SeverityBadge severity={inc.severity} /></td>
                     <td style={{ padding: '12px 16px' }}><StatusBadge status={inc.status} /></td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', fontFamily: 'monospace' }}>
-                      {inc.callId ? String(inc.callId).slice(-8) : '—'}
+                      {inc.callId ? String(inc.callId).slice(-8) : 'â€”'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
-                      {inc.createdAt ? new Date(inc.createdAt).toLocaleDateString() : '—'}
+                      {inc.createdAt ? new Date(inc.createdAt).toLocaleDateString() : 'â€”'}
                     </td>
                   </tr>
                 ))}
@@ -334,7 +330,7 @@ function AdminDashboard() {
   );
 }
 
-// ── Reviewer Dashboard ────────────────────────────────────────────────────────
+// â”€â”€ Reviewer Dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function ReviewerDashboard() {
   const navigate = useNavigate();
@@ -364,7 +360,7 @@ function ReviewerDashboard() {
         {
           title: 'Open Incidents',
           value: data.openIncidents ?? 0,
-          icon: ShieldAlert, color: '#C62828', trend: null,
+          icon: IconShieldWarning, color: '#C62828', trend: null,
         },
         {
           title: 'Unassigned Incidents',
@@ -374,12 +370,12 @@ function ReviewerDashboard() {
         {
           title: 'Critical Violations',
           value: data.criticalViolations ?? 0,
-          icon: AlertTriangle, color: '#B71C1C', trend: null,
+          icon: IconWarning, color: '#B71C1C', trend: null,
         },
         {
           title: 'Calls Last 24h',
           value: data.callsLast24h ?? 0,
-          icon: PhoneCall, color: '#1565C0', trend: 'up',
+          icon: IconPhone, color: '#1565C0', trend: 'up',
         },
       ]
     : [];
@@ -415,7 +411,7 @@ function ReviewerDashboard() {
               Compliance Rate
             </span>
             <span style={{ fontSize: '3rem', fontWeight: 800, color: '#2E7D32', letterSpacing: '-1px', lineHeight: 1 }}>
-              {data.complianceRate != null ? `${data.complianceRate}%` : '—'}
+              {data.complianceRate != null ? `${data.complianceRate}%` : 'â€”'}
             </span>
             <span style={{ fontSize: '0.8rem', color: 'var(--color-muted)' }}>of evaluated calls passed</span>
           </div>
@@ -428,7 +424,7 @@ function ReviewerDashboard() {
               Resolved Last 24h
             </span>
             <span style={{ fontSize: '3rem', fontWeight: 800, color: '#1565C0', letterSpacing: '-1px', lineHeight: 1 }}>
-              {data.resolvedLast24h ?? '—'}
+              {data.resolvedLast24h ?? 'â€”'}
             </span>
             <span style={{ fontSize: '0.8rem', color: 'var(--color-muted)' }}>incidents resolved today</span>
           </div>
@@ -438,9 +434,9 @@ function ReviewerDashboard() {
       {/* My workload */}
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <SectionTitle>My Workload — Open Incidents</SectionTitle>
+          <SectionTitle>My Workload â€” Open Incidents</SectionTitle>
           <Link to="/incidents" style={{ fontSize: '0.8rem', fontWeight: 500, color: 'var(--color-coral)', textDecoration: 'none' }}>
-            View all →
+            View all â†’
           </Link>
         </div>
 
@@ -453,7 +449,7 @@ function ReviewerDashboard() {
             <div style={{ padding: 16 }}><LoadingSkeleton rows={4} cols={4} /></div>
           ) : incidents.length === 0 ? (
             <div style={{ padding: 40, textAlign: 'center', color: 'var(--color-muted)', fontSize: '0.875rem' }}>
-              No open incidents — great!
+              No open incidents â€” great!
             </div>
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -491,7 +487,7 @@ function ReviewerDashboard() {
                       {inc.assignedTo || 'Unassigned'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
-                      {inc.createdAt ? new Date(inc.createdAt).toLocaleDateString() : '—'}
+                      {inc.createdAt ? new Date(inc.createdAt).toLocaleDateString() : 'â€”'}
                     </td>
                   </tr>
                 ))}
@@ -533,7 +529,7 @@ function ReviewerDashboard() {
   );
 }
 
-// ── Viewer Dashboard ──────────────────────────────────────────────────────────
+// â”€â”€ Viewer Dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function ViewerDashboard() {
   const [data, setData]       = useState(null);
@@ -565,23 +561,23 @@ function ViewerDashboard() {
         {
           title: 'Total Calls Monitored',
           value: data.totalCalls ?? 0,
-          icon: PhoneCall, color: '#1565C0', trend: 'up',
+          icon: IconPhone, color: '#1565C0', trend: 'up',
         },
         {
           title: 'Compliance Rate',
-          value: data.complianceRate != null ? `${data.complianceRate}%` : '—',
-          icon: TrendingUp, color: '#2E7D32', trend: 'up',
+          value: data.complianceRate != null ? `${data.complianceRate}%` : 'â€”',
+          icon: IconTrendUp, color: '#2E7D32', trend: 'up',
           subtitle: 'of evaluated calls passed',
         },
         {
           title: 'Total Violations',
           value: data.totalViolations ?? 0,
-          icon: AlertTriangle, color: '#E65100', trend: null,
+          icon: IconWarning, color: '#E65100', trend: null,
         },
         {
           title: 'Open Incidents',
           value: data.openIncidents ?? 0,
-          icon: ShieldAlert, color: '#C62828', trend: null,
+          icon: IconShieldWarning, color: '#C62828', trend: null,
         },
       ]
     : [];
@@ -591,7 +587,7 @@ function ViewerDashboard() {
       <div>
         <h1 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: 4 }}>Dashboard</h1>
         <p style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>
-          Compliance overview — read-only
+          Compliance overview â€” read-only
         </p>
       </div>
 
@@ -616,7 +612,7 @@ function ViewerDashboard() {
         </div>
       )}
 
-      {/* Compliance overview — big number */}
+      {/* Compliance overview â€” big number */}
       {!loading && data && (
         <div style={{
           background: '#fff', borderRadius: 'var(--radius-md)', padding: 32,
@@ -627,7 +623,7 @@ function ViewerDashboard() {
             Compliance Overview
           </div>
           <div style={{ fontSize: '4.5rem', fontWeight: 800, color: '#2E7D32', letterSpacing: '-2px', lineHeight: 1 }}>
-            {data.complianceRate != null ? `${data.complianceRate}%` : '—'}
+            {data.complianceRate != null ? `${data.complianceRate}%` : 'â€”'}
           </div>
           <div style={{ marginTop: 10, fontSize: '0.9rem', color: 'var(--color-muted)' }}>
             of evaluated calls are compliant
@@ -635,7 +631,7 @@ function ViewerDashboard() {
         </div>
       )}
 
-      {/* Violations by severity — read-only chart */}
+      {/* Violations by severity â€” read-only chart */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 20, maxWidth: 480 }}>
         <ChartCard title="Violations by severity">
           {loading ? (
@@ -651,7 +647,7 @@ function ViewerDashboard() {
   );
 }
 
-// ── Root export — picks dashboard by role ─────────────────────────────────────
+// â”€â”€ Root export â€” picks dashboard by role â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export default function DashboardPage() {
   const { isAdmin, isReviewer } = useRole();
@@ -660,3 +656,5 @@ export default function DashboardPage() {
   if (isReviewer) return <ReviewerDashboard />;
   return <ViewerDashboard />;
 }
+
+

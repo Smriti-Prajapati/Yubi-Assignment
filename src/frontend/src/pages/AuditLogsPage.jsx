@@ -1,8 +1,7 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp } from 'lucide-react';
+﻿import React, { useEffect, useState, useCallback } from 'react';
 import api from '../services/api.js';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
-
+import { IconFilter, IconCaretDown, IconCaretRight, IconArrowLeft } from '../components/Icons.jsx';
 const PAGE_SIZE = 25;
 
 const ACTION_COLORS = {
@@ -23,7 +22,7 @@ function ActionBadge({ action }) {
       fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.4px', textTransform: 'uppercase',
       background: c.bg, color: c.color, whiteSpace: 'nowrap',
     }}>
-      {action || '—'}
+      {action || 'â€”'}
     </span>
   );
 }
@@ -166,25 +165,25 @@ export default function AuditLogsPage() {
                       <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
                         {log.timestamp || log.createdAt
                           ? new Date(log.timestamp || log.createdAt).toLocaleString()
-                          : '—'}
+                          : 'â€”'}
                       </td>
                       <td style={{ padding: '12px 16px' }}><ActionBadge action={log.action} /></td>
                       <td style={{ padding: '12px 16px', fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-navy)' }}>
-                        {log.username || log.userId || log.performedBy || '—'}
+                        {log.username || log.userId || log.performedBy || 'â€”'}
                       </td>
                       <td style={{ padding: '12px 16px', fontSize: '0.82rem', color: 'var(--color-muted)' }}>
-                        {log.resourceType || log.entityType || '—'}
+                        {log.resourceType || log.entityType || 'â€”'}
                       </td>
                       <td style={{ padding: '12px 16px', fontSize: '0.8rem', fontFamily: 'monospace', color: 'var(--color-coral)' }}>
                         {log.resourceId || log.entityId
                           ? String(log.resourceId || log.entityId).slice(-10)
-                          : '—'}
+                          : 'â€”'}
                       </td>
                       <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                         {log.details
                           ? (expandedId === (log.id || i)
-                            ? <ChevronUp size={14} style={{ color: 'var(--color-muted)' }} />
-                            : <ChevronDown size={14} style={{ color: 'var(--color-muted)' }} />)
+                            ? <IconCaretDown size={14} style={{ color: 'var(--color-muted)' }} />
+                            : <IconCaretDown size={14} style={{ color: 'var(--color-muted)' }} />)
                           : null}
                       </td>
                     </tr>
@@ -200,14 +199,15 @@ export default function AuditLogsPage() {
       {totalPages > 1 && (
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 12 }}>
           <button onClick={() => setPage(p => Math.max(0, p - 1))} disabled={page === 0} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 8, background: page === 0 ? 'var(--color-light-grey)' : '#fff', color: page === 0 ? 'var(--color-muted)' : 'var(--color-navy)', cursor: page === 0 ? 'not-allowed' : 'pointer', fontSize: '0.85rem' }}>
-            <ChevronLeft size={15} /> Prev
+            <IconArrowLeft size={15} /> Prev
           </button>
           <span style={{ fontSize: '0.85rem', color: 'var(--color-muted)' }}>Page {page + 1} of {totalPages}</span>
           <button onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))} disabled={page >= totalPages - 1} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 8, background: page >= totalPages - 1 ? 'var(--color-light-grey)' : '#fff', color: page >= totalPages - 1 ? 'var(--color-muted)' : 'var(--color-navy)', cursor: page >= totalPages - 1 ? 'not-allowed' : 'pointer', fontSize: '0.85rem' }}>
-            Next <ChevronRight size={15} />
+            Next <IconCaretRight size={15} />
           </button>
         </div>
       )}
     </div>
   );
 }
+

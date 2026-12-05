@@ -1,34 +1,27 @@
 import React from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import {
-  LayoutDashboard,
-  PhoneCall,
-  ShieldAlert,
-  ShieldCheck,
-  ScrollText,
-  BarChart2,
-  History,
-  Settings2,
-  LogOut,
-} from 'lucide-react';
+  IconDashboard, IconCalls, IconViolations, IconIncidents,
+  IconPolicies, IconAgentPerf, IconAudit, IconSettings, IconSignOut,
+} from '../components/Icons.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useRole } from '../context/RoleContext.jsx';
 import Navbar from '../components/Navbar.jsx';
 
 const NAV_ITEMS = [
-  { label: 'Dashboard',         icon: LayoutDashboard, to: '/',          end: true },
-  { label: 'Call Monitoring',   icon: PhoneCall,       to: '/calls' },
-  { label: 'Violations',        icon: ShieldAlert,     to: '/violations' },
-  { label: 'Incidents',         icon: ShieldCheck,     to: '/incidents' },
-  { label: 'Policies',          icon: ScrollText,      to: '/policies' },
-  { label: 'Agent Performance', icon: BarChart2,       to: '/agents' },
-  { label: 'Audit Logs',        icon: History,         to: '/audit' },
-  { label: 'Settings',          icon: Settings2,       to: '/settings' },
+  { label: 'Dashboard',         Icon: IconDashboard,  to: '/',          end: true },
+  { label: 'Call Monitoring',   Icon: IconCalls,       to: '/calls' },
+  { label: 'Violations',        Icon: IconViolations,  to: '/violations' },
+  { label: 'Incidents',         Icon: IconIncidents,   to: '/incidents' },
+  { label: 'Policies',          Icon: IconPolicies,    to: '/policies' },
+  { label: 'Agent Performance', Icon: IconAgentPerf,   to: '/agents' },
+  { label: 'Audit Logs',        Icon: IconAudit,       to: '/audit',    reviewerOnly: true },
+  { label: 'Settings',          Icon: IconSettings,    to: '/settings', adminOnly: true },
 ];
 
 function EchoSymbol({ size = 32 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width={size} height={size} viewBox="0 0 40 44" fill="none">
       <path d="M20 2 L35 7.5 L35 22 C35 31 27.5 38 20 41 C12.5 38 5 31 5 22 L5 7.5 Z"
             fill="#EE6047" fillOpacity="0.18"/>
       <path d="M20 3.5 L33.5 8.5 L33.5 22 C33.5 30 26.5 36.5 20 39.5 C13.5 36.5 6.5 30 6.5 22 L6.5 8.5 Z"
@@ -44,56 +37,46 @@ function EchoSymbol({ size = 32 }) {
 
 export default function AppLayout() {
   const { user, logout } = useAuth();
-  const { isViewer, isReviewer } = useRole();
+  const { isAdmin, isViewer } = useRole();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
+  const handleLogout = () => { logout(); navigate('/login'); };
 
   const initials = user?.fullName
     ? user.fullName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
     : (user?.email?.[0] || 'U').toUpperCase();
+
+  // Filter nav items by role
+  const visibleItems = NAV_ITEMS.filter(item => {
+    if (item.adminOnly && !isAdmin) return false;
+    if (item.reviewerOnly && isViewer) return false;
+    return true;
+  });
 
   return (
     <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', background: 'var(--color-cream)' }}>
 
       {/* ── Sidebar ── */}
       <aside style={{
-        width: 228,
-        minWidth: 228,
+        width: 228, minWidth: 228,
         background: '#1A2338',
-        display: 'flex',
-        flexDirection: 'column',
-        overflow: 'hidden',
-        zIndex: 10,
+        display: 'flex', flexDirection: 'column',
+        overflow: 'hidden', zIndex: 10,
         boxShadow: '2px 0 12px rgba(0,0,0,0.18)',
       }}>
 
         {/* Logo */}
         <div style={{
-          height: 60,
-          display: 'flex',
-          alignItems: 'center',
-          padding: '0 18px',
-          gap: 11,
-          borderBottom: '1px solid rgba(255,255,255,0.07)',
-          flexShrink: 0,
+          height: 60, display: 'flex', alignItems: 'center',
+          padding: '0 18px', gap: 11,
+          borderBottom: '1px solid rgba(255,255,255,0.07)', flexShrink: 0,
         }}>
           <EchoSymbol size={32} />
           <div>
-            <div style={{
-              fontWeight: 800, fontSize: '1.08rem', color: '#fff',
-              letterSpacing: '-0.4px', lineHeight: 1,
-            }}>
+            <div style={{ fontWeight: 800, fontSize: '1.08rem', color: '#fff', letterSpacing: '-0.4px', lineHeight: 1 }}>
               Echo
             </div>
-            <div style={{
-              fontSize: '0.6rem', color: 'rgba(255,255,255,0.35)',
-              fontWeight: 500, letterSpacing: '0.8px',
-              textTransform: 'uppercase', marginTop: 2,
-            }}>
+            <div style={{ fontSize: '0.6rem', color: 'rgba(255,255,255,0.35)', fontWeight: 500, letterSpacing: '0.8px', textTransform: 'uppercase', marginTop: 2 }}>
               Voice Safety
             </div>
           </div>
@@ -101,31 +84,19 @@ export default function AppLayout() {
 
         {/* Nav */}
         <nav style={{ flex: 1, padding: '10px 0', overflowY: 'auto', overflowX: 'hidden' }}>
-          {NAV_ITEMS.filter(item => {
-            if (item.to === '/audit' && isViewer) return false;
-            if (item.to === '/settings' && isViewer) return false;
-            if (item.to === '/settings' && isReviewer) return false;
-            return true;
-          }).map(({ label, icon: Icon, to, end }) => (
+          {visibleItems.map(({ label, Icon, to, end }) => (
             <NavLink
-              key={to}
-              to={to}
-              end={end}
+              key={to} to={to} end={end} title={label}
               style={({ isActive }) => ({
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '9px 14px',
-                margin: '1px 8px',
-                borderRadius: 7,
-                color: isActive ? '#fff' : 'rgba(255,255,255,0.52)',
+                display: 'flex', alignItems: 'center', gap: 10,
+                padding: '9px 14px', margin: '1px 8px', borderRadius: 7,
+                color: isActive ? '#fff' : 'rgba(255,255,255,0.5)',
                 fontWeight: isActive ? 600 : 400,
                 fontSize: '0.845rem',
                 background: isActive ? 'rgba(238,96,71,0.16)' : 'transparent',
                 borderLeft: isActive ? '2.5px solid #EE6047' : '2.5px solid transparent',
                 transition: 'all 0.15s ease',
-                whiteSpace: 'nowrap',
-                textDecoration: 'none',
+                whiteSpace: 'nowrap', textDecoration: 'none',
               })}
               onMouseEnter={e => {
                 if (!e.currentTarget.style.background.includes('rgba(238,96,71')) {
@@ -136,11 +107,11 @@ export default function AppLayout() {
               onMouseLeave={e => {
                 if (!e.currentTarget.style.background.includes('rgba(238,96,71')) {
                   e.currentTarget.style.background = 'transparent';
-                  e.currentTarget.style.color = 'rgba(255,255,255,0.52)';
+                  e.currentTarget.style.color = 'rgba(255,255,255,0.5)';
                 }
               }}
             >
-              <Icon size={17} strokeWidth={1.8} style={{ flexShrink: 0 }} />
+              <Icon size={20} weight="regular" style={{ flexShrink: 0 }} />
               <span>{label}</span>
             </NavLink>
           ))}
@@ -149,15 +120,11 @@ export default function AppLayout() {
         {/* User + logout */}
         <div style={{
           borderTop: '1px solid rgba(255,255,255,0.07)',
-          padding: '12px 14px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 10,
-          flexShrink: 0,
+          padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0,
         }}>
           <div style={{
             width: 30, height: 30, borderRadius: '50%', flexShrink: 0,
-            background: 'linear-gradient(135deg, #EE6047, #d44b30)',
+            background: 'linear-gradient(135deg,#EE6047,#d44b30)',
             color: '#fff', fontWeight: 700, fontSize: '0.72rem',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 2px 6px rgba(238,96,71,0.4)',
@@ -165,32 +132,20 @@ export default function AppLayout() {
             {initials}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{
-              fontSize: '0.78rem', fontWeight: 600, color: '#fff',
-              whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-            }}>
+            <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {user?.fullName || user?.email || 'User'}
             </div>
-            <div style={{
-              fontSize: '0.68rem', color: 'rgba(255,255,255,0.4)',
-              textTransform: 'uppercase', letterSpacing: '0.4px',
-            }}>
+            <div style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
               {user?.role}
             </div>
           </div>
           <button
-            onClick={handleLogout}
-            title="Logout"
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              color: 'rgba(255,255,255,0.4)', display: 'flex',
-              alignItems: 'center', padding: 4, borderRadius: 6,
-              transition: 'color 0.15s', flexShrink: 0,
-            }}
+            onClick={handleLogout} title="Logout"
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', padding: 4, borderRadius: 6, transition: 'color 0.15s', flexShrink: 0 }}
             onMouseEnter={e => (e.currentTarget.style.color = '#EE6047')}
             onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.4)')}
           >
-            <LogOut size={15} strokeWidth={1.8} />
+            <IconSignOut size={16} weight="regular" />
           </button>
         </div>
       </aside>
@@ -198,9 +153,7 @@ export default function AppLayout() {
       {/* ── Main area ── */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
         <Navbar />
-        <main style={{
-          flex: 1, overflowY: 'auto', padding: 24, background: 'var(--color-cream)',
-        }}>
+        <main style={{ flex: 1, overflowY: 'auto', padding: 24, background: 'var(--color-cream)' }}>
           <Outlet />
         </main>
       </div>

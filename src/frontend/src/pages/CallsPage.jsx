@@ -1,12 +1,11 @@
-import React, { useEffect, useState, useCallback } from 'react';
+﻿import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Search, ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
 import api from '../services/api.js';
 import StatusBadge from '../components/StatusBadge.jsx';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-
+import { IconFilter, IconX, IconCaretRight, IconArrowLeft, IconSync, IconSearch } from '../components/Icons.jsx';
 const STATUS_OPTIONS  = ['', 'PENDING', 'QUEUED', 'EVALUATING', 'COMPLETED', 'FAILED'];
 const SEVERITY_OPTIONS = ['', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'];
 const SCENARIOS       = ['MISSELLING', 'PRESSURE_TACTICS', 'UNDISCLOSED_FEES', 'REGULATORY_BREACH', 'INAPPROPRIATE_ADVICE'];
@@ -14,7 +13,7 @@ const PAGE_SIZE = 15;
 
 function RiskScore({ score }) {
   const n = Number(score);
-  if (isNaN(n)) return <span style={{ color: 'var(--color-muted)' }}>—</span>;
+  if (isNaN(n)) return <span style={{ color: 'var(--color-muted)' }}>â€”</span>;
   const color = n > 50 ? '#C62828' : n > 20 ? '#E65100' : '#2E7D32';
   return (
     <span style={{ fontWeight: 700, color, fontSize: '0.9rem' }}>
@@ -59,14 +58,14 @@ function SimulateModal({ onClose, onSubmit }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
           <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Simulate Call</h3>
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)' }}>
-            <X size={18} />
+            <IconX size={18} />
           </button>
         </div>
 
         {result ? (
           <div>
             <div style={{ background: 'var(--color-soft-green)', color: '#2E7D32', borderRadius: 8, padding: 14, marginBottom: 16, fontSize: '0.875rem' }}>
-              Call simulated successfully! ID: <strong>{result.id || result.callId || '—'}</strong>
+              Call simulated successfully! ID: <strong>{result.id || result.callId || 'â€”'}</strong>
             </div>
             <button
               onClick={onClose}
@@ -105,7 +104,7 @@ function SimulateModal({ onClose, onSubmit }) {
                 Cancel
               </button>
               <button type="submit" disabled={loading} style={{ flex: 1, padding: '10px', background: 'var(--color-coral)', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer' }}>
-                {loading ? 'Simulating…' : 'Run Simulation'}
+                {loading ? 'Simulatingâ€¦' : 'Run Simulation'}
               </button>
             </div>
           </form>
@@ -188,7 +187,7 @@ export default function CallsPage() {
             onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-coral-hover)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'var(--color-coral)')}
           >
-            <Play size={15} /> Simulate Call
+            <IconSync size={15} /> Simulate Call
           </button>
         )}
       </div>
@@ -196,11 +195,11 @@ export default function CallsPage() {
       {/* Filters */}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: '1 1 220px' }}>
-          <Search size={15} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-muted)' }} />
+          <IconSearch size={15} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-muted)' }} />
           <input
             value={search}
             onChange={e => { setSearch(e.target.value); setPage(0); }}
-            placeholder="Search by agent ID…"
+            placeholder="Search by agent IDâ€¦"
             style={{
               width: '100%', paddingLeft: 32, paddingRight: 12, paddingTop: 9, paddingBottom: 9,
               border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)',
@@ -271,15 +270,15 @@ export default function CallsPage() {
                       {String(call.externalCallId || call.id || '').slice(-10)}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.875rem', fontWeight: 500 }}>
-                      {call.agentId || '—'}
+                      {call.agentId || 'â€”'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
                       {call.timestamp || call.createdAt
                         ? new Date(call.timestamp || call.createdAt).toLocaleString()
-                        : '—'}
+                        : 'â€”'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)' }}>
-                      {call.durationSeconds ? `${Math.floor(call.durationSeconds / 60)}m ${call.durationSeconds % 60}s` : '—'}
+                      {call.durationSeconds ? `${Math.floor(call.durationSeconds / 60)}m ${call.durationSeconds % 60}s` : 'â€”'}
                     </td>
                     <td style={{ padding: '12px 16px' }}>
                       <StatusBadge status={call.status} />
@@ -295,7 +294,7 @@ export default function CallsPage() {
                         ? <SeverityBadge severity={call.maxSeverity} />
                         : (call.violationCount === 0 || call.violations?.length === 0)
                           ? <SeverityBadge severity="CLEAN" />
-                          : <span style={{ color: 'var(--color-muted)', fontSize: '0.8rem' }}>—</span>}
+                          : <span style={{ color: 'var(--color-muted)', fontSize: '0.8rem' }}>â€”</span>}
                     </td>
                   </tr>
                 ))}
@@ -319,7 +318,7 @@ export default function CallsPage() {
               cursor: page === 0 ? 'not-allowed' : 'pointer', fontSize: '0.85rem',
             }}
           >
-            <ChevronLeft size={15} /> Prev
+            <IconArrowLeft size={15} /> Prev
           </button>
           <span style={{ fontSize: '0.85rem', color: 'var(--color-muted)' }}>
             Page {page + 1} of {totalPages}
@@ -335,7 +334,7 @@ export default function CallsPage() {
               cursor: page >= totalPages - 1 ? 'not-allowed' : 'pointer', fontSize: '0.85rem',
             }}
           >
-            Next <ChevronRight size={15} />
+            Next <IconCaretRight size={15} />
           </button>
         </div>
       )}
@@ -349,3 +348,4 @@ export default function CallsPage() {
     </div>
   );
 }
+

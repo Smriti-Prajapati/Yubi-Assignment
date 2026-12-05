@@ -1,11 +1,10 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { X, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
+﻿import React, { useEffect, useState, useCallback } from 'react';
 import api from '../services/api.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useRole } from '../context/RoleContext.jsx';
-
+import { IconTimer, IconX, IconCaretRight, IconArrowLeft, IconHistory } from '../components/Icons.jsx';
 const PAGE_SIZE = 15;
 const STATUS_TRANSITIONS = ['OPEN', 'UNDER_REVIEW', 'RESOLVED', 'FALSE_POSITIVE'];
 
@@ -59,7 +58,7 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
             </div>
           </div>
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)', padding: 2 }}>
-            <X size={18} />
+            <IconX size={18} />
           </button>
         </div>
 
@@ -67,10 +66,10 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
           {/* Details */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
             {[
-              ['Call ID', incident.callId ? String(incident.callId).slice(-10) : '—'],
-              ['Assigned To', incident.assignedTo || '—'],
-              ['Created', incident.createdAt ? new Date(incident.createdAt).toLocaleString() : '—'],
-              ['Updated', incident.updatedAt ? new Date(incident.updatedAt).toLocaleString() : '—'],
+              ['Call ID', incident.callId ? String(incident.callId).slice(-10) : 'â€”'],
+              ['Assigned To', incident.assignedTo || 'â€”'],
+              ['Created', incident.createdAt ? new Date(incident.createdAt).toLocaleString() : 'â€”'],
+              ['Updated', incident.updatedAt ? new Date(incident.updatedAt).toLocaleString() : 'â€”'],
             ].map(([label, value]) => (
               <div key={label}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 4 }}>{label}</div>
@@ -111,7 +110,7 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
               <textarea
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
-                placeholder="Add notes (optional)…"
+                placeholder="Add notes (optional)â€¦"
                 rows={2}
                 style={{
                   width: '100%', padding: '8px 12px', border: '1px solid var(--color-border)',
@@ -133,7 +132,7 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
                   fontSize: '0.875rem',
                 }}
               >
-                {updating ? 'Updating…' : 'Save Status'}
+                {updating ? 'Updatingâ€¦' : 'Save Status'}
               </button>
             </div>
           )}
@@ -156,14 +155,14 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
                       background: 'var(--color-coral)', border: '2px solid #fff', boxShadow: '0 0 0 2px var(--color-border)',
                     }} />
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 2 }}>
-                      <Clock size={12} style={{ color: 'var(--color-muted)' }} />
+                      <IconTimer size={12} style={{ color: 'var(--color-muted)' }} />
                       <span style={{ fontSize: '0.75rem', color: 'var(--color-muted)' }}>
-                        {h.changedAt ? new Date(h.changedAt).toLocaleString() : '—'}
+                        {h.changedAt ? new Date(h.changedAt).toLocaleString() : 'â€”'}
                       </span>
                     </div>
                     <div style={{ fontSize: '0.82rem', color: 'var(--color-navy)' }}>
                       {h.previousStatus && (
-                        <span style={{ color: 'var(--color-muted)' }}>{h.previousStatus} → </span>
+                        <span style={{ color: 'var(--color-muted)' }}>{h.previousStatus} â†’ </span>
                       )}
                       <strong>{h.newStatus || h.action}</strong>
                       {h.changedBy && <span style={{ color: 'var(--color-muted)', marginLeft: 6 }}>by {h.changedBy}</span>}
@@ -232,7 +231,7 @@ export default function IncidentsPage() {
           borderRadius: 8, padding: '10px 14px',
           fontSize: '0.82rem', color: '#795548',
         }}>
-          Read-only — you can view incidents but cannot update status or add notes.
+          Read-only â€” you can view incidents but cannot update status or add notes.
         </div>
       )}
 
@@ -264,7 +263,7 @@ export default function IncidentsPage() {
           <div style={{ padding: 16 }}><LoadingSkeleton rows={8} cols={6} /></div>
         ) : incidents.length === 0 ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--color-muted)', fontSize: '0.875rem' }}>
-            {tab === 'open' ? 'No open incidents — nice!' : 'No incidents found'}
+            {tab === 'open' ? 'No open incidents â€” nice!' : 'No incidents found'}
           </div>
         ) : (
           <div style={{ overflowX: 'auto' }}>
@@ -300,13 +299,13 @@ export default function IncidentsPage() {
                     <td style={{ padding: '12px 16px' }}><SeverityBadge severity={inc.severity} /></td>
                     <td style={{ padding: '12px 16px' }}><StatusBadge status={inc.status} /></td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', fontFamily: 'monospace', color: 'var(--color-coral)' }}>
-                      {inc.callId ? String(inc.callId).slice(-10) : '—'}
+                      {inc.callId ? String(inc.callId).slice(-10) : 'â€”'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)' }}>
-                      {inc.assignedTo || '—'}
+                      {inc.assignedTo || 'â€”'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
-                      {inc.createdAt ? new Date(inc.createdAt).toLocaleDateString() : '—'}
+                      {inc.createdAt ? new Date(inc.createdAt).toLocaleDateString() : 'â€”'}
                     </td>
                     <td style={{ padding: '12px 16px' }}>
                       <button
@@ -335,11 +334,11 @@ export default function IncidentsPage() {
       {totalPages > 1 && (
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 12 }}>
           <button onClick={() => setPage(p => Math.max(0, p - 1))} disabled={page === 0} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 8, background: page === 0 ? 'var(--color-light-grey)' : '#fff', color: page === 0 ? 'var(--color-muted)' : 'var(--color-navy)', cursor: page === 0 ? 'not-allowed' : 'pointer', fontSize: '0.85rem' }}>
-            <ChevronLeft size={15} /> Prev
+            <IconArrowLeft size={15} /> Prev
           </button>
           <span style={{ fontSize: '0.85rem', color: 'var(--color-muted)' }}>Page {page + 1} of {totalPages}</span>
           <button onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))} disabled={page >= totalPages - 1} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 8, background: page >= totalPages - 1 ? 'var(--color-light-grey)' : '#fff', color: page >= totalPages - 1 ? 'var(--color-muted)' : 'var(--color-navy)', cursor: page >= totalPages - 1 ? 'not-allowed' : 'pointer', fontSize: '0.85rem' }}>
-            Next <ChevronRight size={15} />
+            Next <IconCaretRight size={15} />
           </button>
         </div>
       )}
@@ -355,3 +354,4 @@ export default function IncidentsPage() {
     </div>
   );
 }
+

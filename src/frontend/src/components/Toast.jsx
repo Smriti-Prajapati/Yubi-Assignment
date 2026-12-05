@@ -1,13 +1,12 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { CheckCircle, XCircle, AlertTriangle, Info, X } from 'lucide-react';
-
+﻿import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import { IconX, IconCheckCircle, IconInfo, IconWarning } from '../components/Icons.jsx';
 const ToastContext = createContext(null);
 
 const ICONS = {
-  success: <CheckCircle size={18} />,
-  error: <XCircle size={18} />,
-  warning: <AlertTriangle size={18} />,
-  info: <Info size={18} />,
+  success: <IconCheckCircle size={18} />,
+  error: <IconX size={18} />,
+  warning: <IconWarning size={18} />,
+  info: <IconInfo size={18} />,
 };
 
 const COLORS = {
@@ -99,7 +98,7 @@ function ToastItem({ toast, onRemove }) {
           flexShrink: 0,
         }}
       >
-        <X size={15} />
+        <IconX size={15} />
       </button>
     </div>
   );
@@ -125,3 +124,4 @@ export function ToastContainer({ toasts, onRemove }) {
     </div>
   );
 }
+

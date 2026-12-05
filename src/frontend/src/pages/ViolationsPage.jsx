@@ -1,10 +1,9 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { Search, ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from 'lucide-react';
+﻿import React, { useEffect, useState, useCallback } from 'react';
 import api from '../services/api.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useNavigate } from 'react-router-dom';
-
+import { IconFilter, IconCaretDown, IconCaretRight, IconArrowLeft, IconSearch } from '../components/Icons.jsx';
 const SEVERITY_OPTIONS = ['', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'];
 const PAGE_SIZE = 20;
 
@@ -30,23 +29,23 @@ function ExpandableRow({ violation, isExpanded, onToggle }) {
         <td style={{ padding: '12px 16px', fontSize: '0.82rem', color: 'var(--color-muted)', maxWidth: 220 }}>
           {(() => {
             const text = violation.evidenceText || violation.evidence || '';
-            if (!text) return <span>—</span>;
-            const truncated = text.length > 120 ? text.slice(0, 120) + '…' : text;
+            if (!text) return <span>â€”</span>;
+            const truncated = text.length > 120 ? text.slice(0, 120) + 'â€¦' : text;
             return <code style={{ fontFamily: 'inherit', fontStyle: 'italic', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{truncated}</code>;
           })()}
         </td>
         <td style={{ padding: '12px 16px', fontSize: '0.8rem', fontFamily: 'monospace', color: 'var(--color-coral)' }}>
-          {violation.callId ? String(violation.callId).slice(-10) : '—'}
+          {violation.callId ? String(violation.callId).slice(-10) : 'â€”'}
         </td>
         <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
           {violation.detectedAt || violation.createdAt
             ? new Date(violation.detectedAt || violation.createdAt).toLocaleString()
-            : '—'}
+            : 'â€”'}
         </td>
         <td style={{ padding: '12px 16px', textAlign: 'center' }}>
           {isExpanded
-            ? <ChevronUp size={15} style={{ color: 'var(--color-muted)' }} />
-            : <ChevronDown size={15} style={{ color: 'var(--color-muted)' }} />}
+            ? <IconCaretDown size={15} style={{ color: 'var(--color-muted)' }} />
+            : <IconCaretDown size={15} style={{ color: 'var(--color-muted)' }} />}
         </td>
       </tr>
       {isExpanded && (
@@ -138,11 +137,11 @@ export default function ViolationsPage() {
       {/* Filters */}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: '1 1 220px' }}>
-          <Search size={15} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-muted)' }} />
+          <IconSearch size={15} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-muted)' }} />
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Search evidence or policy…"
+            placeholder="Search evidence or policyâ€¦"
             style={{
               width: '100%', paddingLeft: 32, paddingRight: 12, paddingTop: 9, paddingBottom: 9,
               border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)',
@@ -218,7 +217,7 @@ export default function ViolationsPage() {
             disabled={page === 0}
             style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 8, background: page === 0 ? 'var(--color-light-grey)' : '#fff', color: page === 0 ? 'var(--color-muted)' : 'var(--color-navy)', cursor: page === 0 ? 'not-allowed' : 'pointer', fontSize: '0.85rem' }}
           >
-            <ChevronLeft size={15} /> Prev
+            <IconArrowLeft size={15} /> Prev
           </button>
           <span style={{ fontSize: '0.85rem', color: 'var(--color-muted)' }}>Page {page + 1} of {totalPages}</span>
           <button
@@ -226,10 +225,11 @@ export default function ViolationsPage() {
             disabled={page >= totalPages - 1}
             style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 8, background: page >= totalPages - 1 ? 'var(--color-light-grey)' : '#fff', color: page >= totalPages - 1 ? 'var(--color-muted)' : 'var(--color-navy)', cursor: page >= totalPages - 1 ? 'not-allowed' : 'pointer', fontSize: '0.85rem' }}
           >
-            Next <ChevronRight size={15} />
+            Next <IconCaretRight size={15} />
           </button>
         </div>
       )}
     </div>
   );
 }
+

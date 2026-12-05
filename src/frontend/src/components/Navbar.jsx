@@ -1,13 +1,10 @@
-import React, { useEffect, useState, useRef } from 'react';
+﻿import React, { useEffect, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
-  ChevronRight, Bell, Search, CircleUserRound,
-  Settings2, LogOut, ChevronDown, ShieldAlert,
-  AlertTriangle, Info, X, CheckCheck,
-} from 'lucide-react';
-import { useAuth } from '../context/AuthContext.jsx';
-import api from '../services/api.js';
-
+  IconBell, IconSearch, IconUserCircle, IconSettings,
+  IconSignOut, IconCaretDown, IconShieldWarning, IconWarning,
+  IconInfo, IconX, IconCheckAll, IconCaretRight,
+} from './Icons.jsx';
 const ROUTE_LABELS = {
   '/':           'Dashboard',
   '/calls':      'Call Monitoring',
@@ -48,7 +45,7 @@ function RolePill({ role }) {
   );
 }
 
-/* ── Notification Panel ── */
+/* â”€â”€ Notification Panel â”€â”€ */
 function NotifPanel({ incidents, onClose, onMarkAll }) {
   const panelRef = useRef(null);
 
@@ -61,9 +58,9 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
   }, [onClose]);
 
   const severityIcon = sev => {
-    if (sev === 'CRITICAL') return <ShieldAlert size={14} style={{ color: '#C62828' }} />;
-    if (sev === 'HIGH') return <AlertTriangle size={14} style={{ color: '#E65100' }} />;
-    return <Info size={14} style={{ color: '#1565C0' }} />;
+    if (sev === 'CRITICAL') return <IconShieldWarning size={14} style={{ color: '#C62828' }} />;
+    if (sev === 'HIGH') return <IconWarning size={14} style={{ color: '#E65100' }} />;
+    return <IconInfo size={14} style={{ color: '#1565C0' }} />;
   };
 
   const timeAgo = ts => {
@@ -97,7 +94,7 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
               color: 'var(--color-coral)', fontSize: '0.75rem', fontWeight: 600,
               display: 'flex', alignItems: 'center', gap: 4, padding: '2px 0',
             }}>
-              <CheckCheck size={13} />
+              <IconCheckAll size={13} />
               Mark all read
             </button>
           )}
@@ -105,7 +102,7 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
             background: 'none', border: 'none', cursor: 'pointer',
             color: 'var(--color-muted)', display: 'flex', alignItems: 'center', padding: 2,
           }}>
-            <X size={15} />
+            <IconX size={15} />
           </button>
         </div>
       </div>
@@ -117,7 +114,7 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
             padding: '32px 16px', textAlign: 'center',
             color: 'var(--color-muted)', fontSize: '0.85rem',
           }}>
-            <Bell size={28} style={{ marginBottom: 8, opacity: 0.3 }} />
+            <IconBell size={28} style={{ marginBottom: 8, opacity: 0.3 }} />
             <div>No new notifications</div>
           </div>
         ) : (
@@ -158,7 +155,7 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
                   }}>
                     {inc.severity}
                   </span>
-                  <span>·</span>
+                  <span>Â·</span>
                   <span>{timeAgo(inc.createdAt)}</span>
                 </div>
               </div>
@@ -182,7 +179,7 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
             fontSize: '0.78rem', color: 'var(--color-coral)', fontWeight: 600,
             textDecoration: 'none',
           }}>
-            View all incidents →
+            View all incidents â†’
           </a>
         </div>
       )}
@@ -190,7 +187,7 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
   );
 }
 
-/* ── Profile Dropdown ── */
+/* â”€â”€ Profile Dropdown â”€â”€ */
 function ProfileDropdown({ user, onLogout, onClose }) {
   const ref = useRef(null);
   const navigate = useNavigate();
@@ -209,7 +206,7 @@ function ProfileDropdown({ user, onLogout, onClose }) {
 
   const items = [
     { icon: CircleUserRound, label: 'Profile', action: () => { navigate('/settings'); onClose(); } },
-    { icon: Settings2, label: 'Account Settings', action: () => { navigate('/settings'); onClose(); } },
+    { icon: IconSettings, label: 'Account Settings', action: () => { navigate('/settings'); onClose(); } },
     { icon: LogOut, label: 'Logout', action: onLogout, danger: true },
   ];
 
@@ -266,7 +263,7 @@ function ProfileDropdown({ user, onLogout, onClose }) {
             onMouseEnter={e => (e.currentTarget.style.background = danger ? '#FDE8E8' : 'var(--color-light-grey)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'none')}
           >
-            <Icon size={15} strokeWidth={1.8} />
+            <Icon size={15} weight="regular" />
             {label}
           </button>
         ))}
@@ -275,7 +272,7 @@ function ProfileDropdown({ user, onLogout, onClose }) {
   );
 }
 
-/* ── Search Bar ── */
+/* â”€â”€ Search Bar â”€â”€ */
 function SearchBar() {
   const [focused, setFocused] = useState(false);
   const [val, setVal] = useState('');
@@ -311,7 +308,7 @@ function SearchBar() {
           cursor: 'text', width: 220,
         }}
       >
-        <Search size={14} style={{ color: 'rgba(255,255,255,0.45)', flexShrink: 0 }} />
+        <IconSearch size={14} style={{ color: 'rgba(255,255,255,0.45)', flexShrink: 0 }} />
         <input
           id="nav-search"
           value={val}
@@ -319,7 +316,7 @@ function SearchBar() {
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onKeyDown={handleKey}
-          placeholder="Search calls, agents…"
+          placeholder="Search calls, agentsâ€¦"
           style={{
             background: 'none', border: 'none', outline: 'none',
             color: '#fff', fontSize: '0.8rem', width: '100%',
@@ -333,7 +330,7 @@ function SearchBar() {
               color: 'rgba(255,255,255,0.4)', display: 'flex', padding: 0,
             }}
           >
-            <X size={12} />
+            <IconX size={12} />
           </button>
         )}
       </div>
@@ -355,7 +352,7 @@ function SearchBar() {
             onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-light-grey)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
           >
-            <Search size={13} style={{ color: 'var(--color-muted)', flexShrink: 0 }} />
+            <IconSearch size={13} style={{ color: 'var(--color-muted)', flexShrink: 0 }} />
             <span>Search calls for <strong>"{val}"</strong></span>
           </div>
         </div>
@@ -364,7 +361,7 @@ function SearchBar() {
   );
 }
 
-/* ── Main Navbar ── */
+/* â”€â”€ Main Navbar â”€â”€ */
 export default function Navbar() {
   const { user, logout } = useAuth();
   const location = useLocation();
@@ -414,7 +411,7 @@ export default function Navbar() {
         {crumbs.map((crumb, i) => (
           <React.Fragment key={crumb.path}>
             {i > 0 && (
-              <ChevronRight size={13} style={{ color: 'rgba(255,255,255,0.25)', flexShrink: 0 }} />
+              <IconCaretRight size={13} style={{ color: 'rgba(255,255,255,0.25)', flexShrink: 0 }} />
             )}
             <span style={{
               fontSize: '0.82rem',
@@ -450,7 +447,7 @@ export default function Navbar() {
           onMouseEnter={e => { if (!showNotif) e.currentTarget.style.background = 'rgba(255,255,255,0.08)'; }}
           onMouseLeave={e => { if (!showNotif) e.currentTarget.style.background = 'none'; }}
         >
-          <Bell size={18} strokeWidth={1.8} />
+          <IconBell size={18} weight="regular" />
           {alertCount > 0 && (
             <span style={{
               position: 'absolute', top: 4, right: 4,
@@ -510,7 +507,7 @@ export default function Navbar() {
           </div>
           <ChevronDown
             size={13}
-            strokeWidth={2}
+            weight="regular"
             style={{
               color: 'rgba(255,255,255,0.4)',
               transform: showProfile ? 'rotate(180deg)' : 'rotate(0deg)',
@@ -530,3 +527,6 @@ export default function Navbar() {
     </header>
   );
 }
+
+
+

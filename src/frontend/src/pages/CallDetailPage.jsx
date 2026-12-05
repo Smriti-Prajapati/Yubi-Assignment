@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ChevronDown, ChevronUp, Clock, Phone, User, Calendar } from 'lucide-react';
 import api from '../services/api.js';
 import StatusBadge from '../components/StatusBadge.jsx';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
-
+import { IconCaretDown } from '../components/Icons.jsx';
 function MetaItem({ icon: Icon, label, value }) {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
@@ -22,7 +21,7 @@ function MetaItem({ icon: Icon, label, value }) {
           {label}
         </div>
         <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-navy)' }}>
-          {value || '—'}
+          {value || 'â€”'}
         </div>
       </div>
     </div>
@@ -39,10 +38,10 @@ function RiskGauge({ score }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
       <svg width={110} height={110} viewBox="0 0 110 110">
-        <circle cx={55} cy={55} r={42} fill="none" stroke="var(--color-light-grey)" strokeWidth={10} />
+        <circle cx={55} cy={55} r={42} fill="none" stroke="var(--color-light-grey)" weight="regular" />
         <circle
           cx={55} cy={55} r={42} fill="none"
-          stroke={color} strokeWidth={10}
+          stroke={color} weight="regular"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
           strokeLinecap="round"
@@ -122,7 +121,7 @@ function ViolationCard({ violation }) {
             {violation.policyCode || violation.type || `Violation #${violation.id}`}
           </span>
         </div>
-        {expanded ? <ChevronUp size={16} style={{ color: 'var(--color-muted)', flexShrink: 0 }} /> : <ChevronDown size={16} style={{ color: 'var(--color-muted)', flexShrink: 0 }} />}
+        {expanded ? <IconCaretDown size={16} style={{ color: 'var(--color-muted)', flexShrink: 0 }} /> : <IconCaretDown size={16} style={{ color: 'var(--color-muted)', flexShrink: 0 }} />}
       </div>
       {expanded && (
         <div style={{ padding: '12px 16px', borderTop: '1px solid var(--color-border)', background: 'var(--color-cream)' }}>
@@ -318,3 +317,4 @@ export default function CallDetailPage() {
     </div>
   );
 }
+

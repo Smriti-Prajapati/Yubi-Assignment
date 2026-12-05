@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { Info } from 'lucide-react';
+﻿import React, { useEffect, useState } from 'react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell,
 } from 'recharts';
 import api from '../services/api.js';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
-
+import { IconInfo } from '../components/Icons.jsx';
 const BAR_COLORS = ['#EE6047', '#E65100', '#F57F17', '#1565C0', '#2E7D32', '#6A1B9A'];
 
 export default function AgentPerformancePage() {
@@ -36,7 +35,7 @@ export default function AgentPerformancePage() {
 
       {/* Disclaimer */}
       <div style={{ display: 'flex', gap: 10, background: '#E3F2FD', border: '1px solid #90CAF9', borderRadius: 8, padding: '10px 14px', fontSize: '0.82rem', color: '#1565C0', alignItems: 'flex-start' }}>
-        <Info size={16} style={{ flexShrink: 0, marginTop: 1 }} />
+        <IconInfo size={16} style={{ flexShrink: 0, marginTop: 1 }} />
         <span>Agent performance data reflects call compliance monitoring only. It does not represent overall agent performance or quality scores.</span>
       </div>
 
@@ -126,3 +125,4 @@ export default function AgentPerformancePage() {
     </div>
   );
 }
+

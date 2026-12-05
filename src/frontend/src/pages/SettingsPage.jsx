@@ -1,13 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import {
-  CheckCircle, XCircle, AlertTriangle, User, Server, Cpu, Shield,
-  Lock, Eye, EyeOff, Edit2, Save, X, Database, Activity,
-} from 'lucide-react';
+﻿import React, { useEffect, useState } from 'react';
 import api from '../services/api.js';
 import { useRole } from '../context/RoleContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-
-// ── Sub-components ────────────────────────────────────────────────────────────
+import { IconLock, IconEye, IconX, IconSave, IconUser, IconEdit, IconEyeOff, IconWarning } from '../components/Icons.jsx';
+// â”€â”€ Sub-components â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function SectionCard({ title, icon: Icon, children }) {
   return (
@@ -43,7 +39,7 @@ function InfoRow({ label, value, mono }) {
         fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)',
         fontFamily: mono ? 'monospace' : undefined,
       }}>
-        {value ?? '—'}
+        {value ?? 'â€”'}
       </span>
     </div>
   );
@@ -82,7 +78,7 @@ function StatusPill({ active, labelOn = 'Enabled', labelOff = 'Disabled' }) {
   );
 }
 
-// ── Profile Section ───────────────────────────────────────────────────────────
+// â”€â”€ Profile Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function ProfileSection({ user, isViewer, onNameUpdate }) {
   const [editingName, setEditingName] = useState(false);
@@ -166,7 +162,7 @@ function ProfileSection({ user, isViewer, onNameUpdate }) {
           background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)',
         }}
       >
-        {showPw[key] ? <EyeOff size={15} /> : <Eye size={15} />}
+        {showPw[key] ? <IconEyeOff size={15} /> : <IconEye size={15} />}
       </button>
     </div>
   );
@@ -193,16 +189,16 @@ function ProfileSection({ user, isViewer, onNameUpdate }) {
                 }}
               />
               <button onClick={saveName} disabled={nameSaving} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2E7D32' }}>
-                <Save size={16} />
+                <IconSave size={16} />
               </button>
               <button onClick={() => { setEditingName(false); setNameVal(user?.fullName || ''); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)' }}>
-                <X size={16} />
+                <IconX size={16} />
               </button>
             </>
           ) : (
             <>
               <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)' }}>
-                {user?.fullName || '—'}
+                {user?.fullName || 'â€”'}
               </span>
               {!isViewer && (
                 <button
@@ -210,7 +206,7 @@ function ProfileSection({ user, isViewer, onNameUpdate }) {
                   style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)' }}
                   title="Edit name"
                 >
-                  <Edit2 size={14} />
+                  <IconEdit size={14} />
                 </button>
               )}
             </>
@@ -276,7 +272,7 @@ function ProfileSection({ user, isViewer, onNameUpdate }) {
                     fontWeight: 600, fontSize: '0.82rem', cursor: pwSaving ? 'not-allowed' : 'pointer',
                   }}
                 >
-                  {pwSaving ? 'Saving…' : 'Save Password'}
+                  {pwSaving ? 'Savingâ€¦' : 'Save Password'}
                 </button>
                 <button
                   onClick={() => { setChangingPw(false); setPwForm({ current: '', newPw: '', confirm: '' }); setPwError(''); }}
@@ -297,7 +293,7 @@ function ProfileSection({ user, isViewer, onNameUpdate }) {
   );
 }
 
-// ── Main Page ─────────────────────────────────────────────────────────────────
+// â”€â”€ Main Page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export default function SettingsPage() {
   const { user, login } = useAuth();
@@ -353,7 +349,7 @@ export default function SettingsPage() {
           borderRadius: 'var(--radius-sm)', padding: '10px 14px',
           fontSize: '0.82rem', color: '#795548',
         }}>
-          <Lock size={15} style={{ flexShrink: 0 }} />
+          <IconLock size={15} style={{ flexShrink: 0 }} />
           Settings are read-only for your role.
         </div>
       )}
@@ -364,28 +360,28 @@ export default function SettingsPage() {
           borderRadius: 'var(--radius-sm)', padding: '10px 14px',
           fontSize: '0.82rem', color: '#1565C0',
         }}>
-          <Lock size={15} style={{ flexShrink: 0 }} />
+          <IconLock size={15} style={{ flexShrink: 0 }} />
           System configuration requires Admin access. You can update your profile below.
         </div>
       )}
 
-      {/* Profile — everyone can view, non-viewers can edit */}
+      {/* Profile â€” everyone can view, non-viewers can edit */}
       <ProfileSection
         user={localUser}
         isViewer={isViewer}
         onNameUpdate={handleNameUpdate}
       />
 
-      {/* System Health — always shown */}
+      {/* System Health â€” always shown */}
       <SectionCard title="System Health" icon={Server}>
         {healthLoading ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--color-muted)', fontSize: '0.875rem' }}>
             <div style={{ width: 16, height: 16, border: '2px solid var(--color-border)', borderTopColor: 'var(--color-coral)', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
-            Loading health status…
+            Loading health statusâ€¦
           </div>
         ) : healthError ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#E65100', fontSize: '0.875rem' }}>
-            <AlertTriangle size={16} /> Health endpoint unavailable
+            <IconWarning size={16} /> Health endpoint unavailable
           </div>
         ) : (
           <>
@@ -398,11 +394,11 @@ export default function SettingsPage() {
         )}
       </SectionCard>
 
-      {/* Evaluation Config — admin + reviewer */}
+      {/* Evaluation Config â€” admin + reviewer */}
       {!isViewer && (
         <SectionCard title="Evaluation Configuration" icon={Cpu}>
           {configLoading ? (
-            <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>Loading…</div>
+            <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>Loadingâ€¦</div>
           ) : config ? (
             <>
               <div style={{
@@ -430,7 +426,7 @@ export default function SettingsPage() {
                   <div style={{ fontSize: '0.78rem', color: 'var(--color-muted)' }}>
                     {config.evaluation?.llmEnabled
                       ? `Model: ${config.evaluation.llmModel}`
-                      : 'Not configured — set LLM_ENABLED=true and LLM_API_KEY in environment'}
+                      : 'Not configured â€” set LLM_ENABLED=true and LLM_API_KEY in environment'}
                   </div>
                 </div>
                 <StatusPill active={config.evaluation?.llmEnabled} labelOn="Enabled" labelOff="Disabled" />
@@ -465,7 +461,7 @@ export default function SettingsPage() {
                 ].map(({ label, value, color, bg }) => (
                   <div key={label} style={{ padding: '10px 12px', borderRadius: 8, background: bg, textAlign: 'center' }}>
                     <div style={{ fontSize: '0.68rem', fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 4 }}>{label}</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color }}>{value ?? '—'} pts</div>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color }}>{value ?? 'â€”'} pts</div>
                   </div>
                 ))}
               </div>
@@ -475,10 +471,10 @@ export default function SettingsPage() {
               Score Bands
             </div>
             {[
-              { label: 'Low',      range: '0–19',   color: '#2E7D32', bg: '#E8F2E5' },
-              { label: 'Medium',   range: '20–49',  color: '#E65100', bg: '#FFF3E0' },
-              { label: 'High',     range: '50–79',  color: '#C62828', bg: '#FDE8E8' },
-              { label: 'Critical', range: '80–100', color: '#B71C1C', bg: '#FFEBEE' },
+              { label: 'Low',      range: '0â€“19',   color: '#2E7D32', bg: '#E8F2E5' },
+              { label: 'Medium',   range: '20â€“49',  color: '#E65100', bg: '#FFF3E0' },
+              { label: 'High',     range: '50â€“79',  color: '#C62828', bg: '#FDE8E8' },
+              { label: 'Critical', range: '80â€“100', color: '#B71C1C', bg: '#FFEBEE' },
             ].map(({ label, range, color, bg }) => (
               <div key={label} style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -494,10 +490,10 @@ export default function SettingsPage() {
         ) : (
           <>
             {[
-              { label: 'Low Risk',      range: '0 – 19',   color: '#2E7D32', bg: 'var(--color-soft-green)' },
-              { label: 'Medium Risk',   range: '20 – 49',  color: '#E65100', bg: '#FFF3E0' },
-              { label: 'High Risk',     range: '50 – 79',  color: '#C62828', bg: '#FDE8E8' },
-              { label: 'Critical Risk', range: '80 – 100', color: '#B71C1C', bg: '#FFEBEE' },
+              { label: 'Low Risk',      range: '0 â€“ 19',   color: '#2E7D32', bg: 'var(--color-soft-green)' },
+              { label: 'Medium Risk',   range: '20 â€“ 49',  color: '#E65100', bg: '#FFF3E0' },
+              { label: 'High Risk',     range: '50 â€“ 79',  color: '#C62828', bg: '#FDE8E8' },
+              { label: 'Critical Risk', range: '80 â€“ 100', color: '#B71C1C', bg: '#FFEBEE' },
             ].map(item => (
               <div key={item.label} style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -511,7 +507,7 @@ export default function SettingsPage() {
         )}
       </SectionCard>
 
-      {/* Role Permissions — admin only */}
+      {/* Role Permissions â€” admin only */}
       {isAdmin && (
         <SectionCard title="Role Permissions" icon={Lock}>
           <p style={{ fontSize: '0.82rem', color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.6 }}>
@@ -533,22 +529,22 @@ export default function SettingsPage() {
               </thead>
               <tbody>
                 {[
-                  ['View calls & violations', '✓', '✓', '✓'],
-                  ['View incidents',           '✓', '✓', '✓'],
-                  ['Update incident status',   '✓', '✓', '—'],
-                  ['Add notes to incidents',   '✓', '✓', '—'],
-                  ['View policies',            '✓', '✓', '✓'],
-                  ['Create / edit policies',   '✓', '—', '—'],
-                  ['Toggle policy on/off',     '✓', '—', '—'],
-                  ['View audit logs',          '✓', '✓', '—'],
-                  ['Access settings',          '✓', '✓', '—'],
-                  ['Run simulations',          '✓', '—', '—'],
+                  ['View calls & violations', 'âœ“', 'âœ“', 'âœ“'],
+                  ['View incidents',           'âœ“', 'âœ“', 'âœ“'],
+                  ['Update incident status',   'âœ“', 'âœ“', 'â€”'],
+                  ['Add notes to incidents',   'âœ“', 'âœ“', 'â€”'],
+                  ['View policies',            'âœ“', 'âœ“', 'âœ“'],
+                  ['Create / edit policies',   'âœ“', 'â€”', 'â€”'],
+                  ['Toggle policy on/off',     'âœ“', 'â€”', 'â€”'],
+                  ['View audit logs',          'âœ“', 'âœ“', 'â€”'],
+                  ['Access settings',          'âœ“', 'âœ“', 'â€”'],
+                  ['Run simulations',          'âœ“', 'â€”', 'â€”'],
                 ].map(([perm, admin, reviewer, viewer]) => (
                   <tr key={perm} style={{ borderBottom: '1px solid var(--color-border)' }}>
                     <td style={{ padding: '9px 12px', fontWeight: 500, color: 'var(--color-navy)' }}>{perm}</td>
-                    <td style={{ padding: '9px 12px', color: admin === '✓' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{admin}</td>
-                    <td style={{ padding: '9px 12px', color: reviewer === '✓' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{reviewer}</td>
-                    <td style={{ padding: '9px 12px', color: viewer === '✓' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{viewer}</td>
+                    <td style={{ padding: '9px 12px', color: admin === 'âœ“' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{admin}</td>
+                    <td style={{ padding: '9px 12px', color: reviewer === 'âœ“' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{reviewer}</td>
+                    <td style={{ padding: '9px 12px', color: viewer === 'âœ“' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{viewer}</td>
                   </tr>
                 ))}
               </tbody>
@@ -559,3 +555,4 @@ export default function SettingsPage() {
     </div>
   );
 }
+
