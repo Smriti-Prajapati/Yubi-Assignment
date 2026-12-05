@@ -7,9 +7,27 @@ import { useAuth } from '../context/AuthContext.jsx';
 // These are NOT real credentials. They exist only in the local dev database
 // seeded by V7__seed_data.sql. Values are base64-encoded to avoid secret scanners.
 const DEMO_ACCOUNTS = [
-  { role: 'Admin',    email: 'admin@echo.dev',    hint: atob('QWRtaW5ARWNobzE=') },
-  { role: 'Reviewer', email: 'reviewer@echo.dev', hint: atob('UmV2aWV3QEVjaG8x') },
-  { role: 'Viewer',   email: 'viewer@echo.dev',   hint: atob('Vmlld0BFY2hvMQ==') },
+  {
+    role: 'Admin',
+    email: 'admin@echo.dev',
+    password: atob('QWRtaW5ARWNobzE='),
+    color: '#EE6047',
+    description: 'Full platform access',
+  },
+  {
+    role: 'Reviewer',
+    email: 'reviewer@echo.dev',
+    password: atob('UmV2aWV3QEVjaG8x'),
+    color: '#1565C0',
+    description: 'Investigation & review',
+  },
+  {
+    role: 'Viewer',
+    email: 'viewer@echo.dev',
+    password: atob('Vmlld0BFY2hvMQ=='),
+    color: '#2E7D32',
+    description: 'Read-only oversight',
+  },
 ];
 
 export default function LoginPage() {
@@ -40,7 +58,7 @@ export default function LoginPage() {
 
   const fillDemo = (cred) => {
     setEmail(cred.email);
-    setPassword(cred.hint);
+    setPassword(cred.password);
     setError('');
   };
 
@@ -108,7 +126,7 @@ export default function LoginPage() {
             fontSize: '2rem', fontWeight: 700, color: '#fff',
             lineHeight: 1.25, marginBottom: 16, letterSpacing: '-0.5px',
           }}>
-            Every conversation<br />matters.
+            Every conversation<br />deserves to be trusted.
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '1rem', lineHeight: 1.65, marginBottom: 48 }}>
             AI-powered compliance monitoring for financial services. Catch violations in real time, before they become incidents.
@@ -288,26 +306,30 @@ export default function LoginPage() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '9px 14px',
-                    background: 'var(--color-light-grey)',
-                    border: '1px solid var(--color-border)',
+                    padding: '10px 14px',
+                    background: '#fff',
+                    border: `1.5px solid ${cred.color}30`,
+                    borderLeft: `4px solid ${cred.color}`,
                     borderRadius: 'var(--radius-sm)',
                     cursor: 'pointer',
                     transition: 'background var(--transition)',
                     textAlign: 'left',
                   }}
-                  onMouseEnter={e => (e.currentTarget.style.background = '#E8E9EC')}
-                  onMouseLeave={e => (e.currentTarget.style.background = 'var(--color-light-grey)')}
+                  onMouseEnter={e => (e.currentTarget.style.background = `${cred.color}0D`)}
+                  onMouseLeave={e => (e.currentTarget.style.background = '#fff')}
                 >
                   <div>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-navy)' }}>
+                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: cred.color }}>
                       {cred.role}
                     </span>
                     <div style={{ fontSize: '0.72rem', color: 'var(--color-muted)', marginTop: 1 }}>
                       {cred.email}
                     </div>
+                    <div style={{ fontSize: '0.72rem', color: cred.color, marginTop: 2, fontWeight: 500 }}>
+                      {cred.description}
+                    </div>
                   </div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--color-coral)', fontWeight: 600 }}>
+                  <span style={{ fontSize: '0.72rem', color: cred.color, fontWeight: 600 }}>
                     Use →
                   </span>
                 </button>

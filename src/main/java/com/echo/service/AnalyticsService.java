@@ -1,6 +1,8 @@
 package com.echo.service;
 
 import com.echo.dto.response.AnalyticsOverviewResponse;
+import com.echo.dto.response.ReviewerDashboardResponse;
+import com.echo.dto.response.ViewerDashboardResponse;
 import com.echo.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,6 +22,8 @@ public class AnalyticsService {
     private final IncidentRepository incidentRepository;
     private final AlertRepository alertRepository;
 
+    // ── Admin dashboard ──────────────────────────────────────────────────────
+
     @Transactional(readOnly = true)
     public AnalyticsOverviewResponse overview() {
         long totalCalls = callRepository.count();
@@ -31,14 +35,9 @@ public class AnalyticsService {
         long unacknowledgedAlerts = alertRepository.countUnacknowledged();
         Double avgMs = evaluationRepository.avgProcessingMs();
 
-        /*
-         * Compliance rate = calls with zero violations / total evaluated calls × 100
-         * A call with 3 violations counts as ONE non-compliant call, not 3.
-         * This prevents the rate from going negative or below 0.
-         */
         long callsWithNoViolations = callRepository.countEvaluatedWithNoViolations();
         double complianceRate = evaluatedCalls == 0 ? 100.0
-                : ((double) callsWithNoViolations / evaluatedCalls) * 100.0;
+                : Math.round(((double) callsWithNoViolations / evaluatedCalls) * 1000.0) / 10.0;
 
         Instant since24h = Instant.now().minus(24, ChronoUnit.HOURS);
         long callsLast24h = callRepository.countCreatedSince(since24h);
@@ -52,12 +51,66 @@ public class AnalyticsService {
                 .openIncidents(openIncidents)
                 .activeCriticalIncidents(activeCritical)
                 .unacknowledgedAlerts(unacknowledgedAlerts)
-                .complianceRate(Math.round(complianceRate * 10.0) / 10.0)
+                .complianceRate(complianceRate)
                 .avgEvaluationMs(avgMs)
                 .callsLast24h(callsLast24h)
                 .evaluationsLast24h(evaluationsLast24h)
                 .build();
     }
+
+    // ── Reviewer dashboard ───────────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public ReviewerDashboardResponse reviewerDashboard() {
+        long openIncidents = incidentRepository.countOpen();
+        long unassigned = incidentRepository.countUnassigned();
+        long criticalViolations = violationRepository.countCritical();
+        long totalViolations = violationRepository.countAll();
+        long evaluatedCalls = evaluationRepository.countCompleted();
+        long callsWithNoViolations = callRepository.countEvaluatedWithNoViolations();
+        double complianceRate = evaluatedCalls == 0 ? 100.0
+                : Math.round(((double) callsWithNoViolations / evaluatedCalls) * 1000.0) / 10.0;
+        Instant since24h = Instant.now().minus(24, ChronoUnit.HOURS);
+        long callsLast24h = callRepository.countCreatedSince(since24h);
+        long resolvedLast24h = incidentRepository.countResolvedSince(since24h);
+
+        return ReviewerDashboardResponse.builder()
+                .openIncidents(openIncidents)
+                .unassignedIncidents(unassigned)
+                .criticalViolations(criticalViolations)
+                .callsPendingReview(openIncidents)
+                .resolvedLast24h(resolvedLast24h)
+                .totalViolations(totalViolations)
+                .complianceRate(complianceRate)
+                .callsLast24h(callsLast24h)
+                .build();
+    }
+
+    // ── Viewer dashboard ─────────────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public ViewerDashboardResponse viewerDashboard() {
+        long totalCalls = callRepository.count();
+        long evaluatedCalls = evaluationRepository.countCompleted();
+        long totalViolations = violationRepository.countAll();
+        long callsWithNoViolations = callRepository.countEvaluatedWithNoViolations();
+        double complianceRate = evaluatedCalls == 0 ? 100.0
+                : Math.round(((double) callsWithNoViolations / evaluatedCalls) * 1000.0) / 10.0;
+        long openIncidents = incidentRepository.countOpen();
+        Instant since24h = Instant.now().minus(24, ChronoUnit.HOURS);
+        long callsLast24h = callRepository.countCreatedSince(since24h);
+
+        return ViewerDashboardResponse.builder()
+                .totalCalls(totalCalls)
+                .evaluatedCalls(evaluatedCalls)
+                .totalViolations(totalViolations)
+                .complianceRate(complianceRate)
+                .openIncidents(openIncidents)
+                .callsLast24h(callsLast24h)
+                .build();
+    }
+
+    // ── Shared chart data ────────────────────────────────────────────────────
 
     @Transactional(readOnly = true)
     public List<Map<String, Object>> violationsByPolicy() {
@@ -85,11 +138,6 @@ public class AnalyticsService {
         return result;
     }
 
-    /**
-     * Returns per-agent metrics.
-     * compliancePct = calls with zero violations / total calls for that agent × 100.
-     * This is calculated in the query as: agent calls with violationCount=0 / total agent calls.
-     */
     @Transactional(readOnly = true)
     public List<Map<String, Object>> agentMetrics() {
         List<Object[]> raw = callRepository.agentMetrics();
@@ -100,7 +148,6 @@ public class AnalyticsService {
             long totalViolations = ((Number) row[2]).longValue();
             double avgRisk = ((Number) row[3]).doubleValue();
 
-            // Compliance: calls with no violations for this agent
             long compliantCalls = Math.max(0, totalCalls - countAgentCallsWithViolations(agentId));
             double compliancePct = totalCalls == 0 ? 100.0
                     : Math.min(100.0, Math.max(0.0, ((double) compliantCalls / totalCalls) * 100.0));

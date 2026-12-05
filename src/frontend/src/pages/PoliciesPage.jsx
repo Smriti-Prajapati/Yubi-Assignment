@@ -3,7 +3,7 @@ import { Plus, X, ChevronDown, ChevronUp, ToggleLeft, ToggleRight } from 'lucide
 import api from '../services/api.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useRole } from '../context/RoleContext.jsx';
 
 const SEVERITY_OPTIONS = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
 const EMPTY_FORM = { code: '', name: '', description: '', severity: 'MEDIUM', ruleType: 'LLM', ruleContent: '', enabled: true };
@@ -146,15 +146,13 @@ function VersionsRow({ policyId }) {
 }
 
 export default function PoliciesPage() {
-  const { user } = useAuth();
+  const { isAdmin } = useRole();
   const [policies, setPolicies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [expandedId, setExpandedId] = useState(null);
   const [togglingId, setTogglingId] = useState(null);
-
-  const isAdmin = user?.role === 'ADMIN';
 
   const fetchPolicies = useCallback(() => {
     setLoading(true);
@@ -205,6 +203,17 @@ export default function PoliciesPage() {
           </button>
         )}
       </div>
+
+      {!isAdmin && (
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 8,
+          background: '#FFF8E1', border: '1px solid #FFE082',
+          borderRadius: 8, padding: '10px 14px',
+          fontSize: '0.82rem', color: '#795548',
+        }}>
+          Read-only view — contact Admin to modify policies
+        </div>
+      )}
 
       {error && <div style={{ background: '#FDE8E8', color: '#C62828', borderRadius: 8, padding: '10px 14px', fontSize: '0.85rem' }}>{error}</div>}
 

@@ -12,6 +12,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useRole } from '../context/RoleContext.jsx';
 import Navbar from '../components/Navbar.jsx';
 
 const NAV_ITEMS = [
@@ -43,6 +44,7 @@ function EchoSymbol({ size = 32 }) {
 
 export default function AppLayout() {
   const { user, logout } = useAuth();
+  const { isViewer, isReviewer } = useRole();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -99,7 +101,12 @@ export default function AppLayout() {
 
         {/* Nav */}
         <nav style={{ flex: 1, padding: '10px 0', overflowY: 'auto', overflowX: 'hidden' }}>
-          {NAV_ITEMS.map(({ label, icon: Icon, to, end }) => (
+          {NAV_ITEMS.filter(item => {
+            if (item.to === '/audit' && isViewer) return false;
+            if (item.to === '/settings' && isViewer) return false;
+            if (item.to === '/settings' && isReviewer) return false;
+            return true;
+          }).map(({ label, icon: Icon, to, end }) => (
             <NavLink
               key={to}
               to={to}

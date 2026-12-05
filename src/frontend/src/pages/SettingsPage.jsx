@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle, XCircle, AlertTriangle, User, Server, Cpu, Shield } from 'lucide-react';
+import { CheckCircle, XCircle, AlertTriangle, User, Server, Cpu, Shield, Lock } from 'lucide-react';
 import api from '../services/api.js';
+import { useRole } from '../context/RoleContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 function SectionCard({ title, icon: Icon, children }) {
@@ -48,6 +49,7 @@ function HealthIndicator({ status }) {
 
 export default function SettingsPage() {
   const { user } = useAuth();
+  const { isViewer, isReviewer, isAdmin } = useRole();
   const [health, setHealth] = useState(null);
   const [healthLoading, setHealthLoading] = useState(true);
   const [healthError, setHealthError] = useState(false);
@@ -88,6 +90,30 @@ export default function SettingsPage() {
           System configuration and account information
         </p>
       </div>
+
+      {/* Role-based banners */}
+      {isViewer && (
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 8,
+          background: '#FFF8E1', border: '1px solid #FFE082',
+          borderRadius: 'var(--radius-sm)', padding: '10px 14px',
+          fontSize: '0.82rem', color: '#795548',
+        }}>
+          <Lock size={15} style={{ flexShrink: 0 }} />
+          Settings are read-only for your role.
+        </div>
+      )}
+      {isReviewer && (
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 8,
+          background: '#E3F2FD', border: '1px solid #90CAF9',
+          borderRadius: 'var(--radius-sm)', padding: '10px 14px',
+          fontSize: '0.82rem', color: '#1565C0',
+        }}>
+          <Lock size={15} style={{ flexShrink: 0 }} />
+          System configuration requires Admin access.
+        </div>
+      )}
 
       {/* Profile */}
       <SectionCard title="Profile" icon={User}>
@@ -200,6 +226,52 @@ export default function SettingsPage() {
           </div>
         ))}
       </SectionCard>
+
+      {/* Role Permissions — admin only */}
+      {isAdmin && (
+        <SectionCard title="Role Permissions" icon={Lock}>
+          <p style={{ fontSize: '0.82rem', color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.6 }}>
+            Summary of what each role can do in the platform.
+          </p>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+              <thead>
+                <tr style={{ background: 'var(--color-light-grey)' }}>
+                  {['Permission', 'Admin', 'Reviewer', 'Viewer'].map(h => (
+                    <th key={h} style={{
+                      padding: '8px 12px', textAlign: 'left',
+                      fontWeight: 700, color: 'var(--color-muted)',
+                      fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.4px',
+                      borderBottom: '1px solid var(--color-border)',
+                    }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['View calls & violations', '✓', '✓', '✓'],
+                  ['View incidents', '✓', '✓', '✓'],
+                  ['Update incident status', '✓', '✓', '—'],
+                  ['Add notes to incidents', '✓', '✓', '—'],
+                  ['View policies', '✓', '✓', '✓'],
+                  ['Create / edit policies', '✓', '—', '—'],
+                  ['Toggle policy enabled/disabled', '✓', '—', '—'],
+                  ['View audit logs', '✓', '✓', '—'],
+                  ['Access settings', '✓', '—', '—'],
+                  ['Run simulations', '✓', '—', '—'],
+                ].map(([perm, admin, reviewer, viewer]) => (
+                  <tr key={perm} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                    <td style={{ padding: '9px 12px', fontWeight: 500, color: 'var(--color-navy)' }}>{perm}</td>
+                    <td style={{ padding: '9px 12px', color: admin === '✓' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{admin}</td>
+                    <td style={{ padding: '9px 12px', color: reviewer === '✓' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{reviewer}</td>
+                    <td style={{ padding: '9px 12px', color: viewer === '✓' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{viewer}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </SectionCard>
+      )}
     </div>
   );
 }

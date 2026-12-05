@@ -42,4 +42,16 @@ public class AnalyticsController {
     public ResponseEntity<List<Map<String, Object>>> agentMetrics() {
         return ResponseEntity.ok(analyticsService.agentMetrics());
     }
+
+    @GetMapping("/dashboard/reviewer")
+    @Transactional(readOnly = true)
+    public ResponseEntity<?> reviewerDashboard() {
+        return ResponseEntity.ok(analyticsService.reviewerDashboard());
+    }
+
+    @GetMapping("/dashboard/viewer")
+    @Transactional(readOnly = true)
+    public ResponseEntity<?> viewerDashboard() {
+        return ResponseEntity.ok(analyticsService.viewerDashboard());
+    }
 }

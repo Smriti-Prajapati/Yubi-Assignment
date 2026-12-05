@@ -23,6 +23,12 @@ public interface IncidentRepository extends JpaRepository<Incident, Long>, JpaSp
     @Query("SELECT COUNT(i) FROM Incident i WHERE i.severity = 'CRITICAL' AND i.status IN ('OPEN','UNDER_REVIEW')")
     long countActiveCritical();
 
+    @Query("SELECT COUNT(i) FROM Incident i WHERE i.assignedTo IS NULL AND i.status IN ('OPEN','UNDER_REVIEW')")
+    long countUnassigned();
+
+    @Query("SELECT COUNT(i) FROM Incident i WHERE i.status IN ('RESOLVED','FALSE_POSITIVE') AND i.resolvedAt >= :since")
+    long countResolvedSince(java.time.Instant since);
+
     Page<Incident> findBySeverity(Policy.Severity severity, Pageable pageable);
 
     Page<Incident> findByStatus(Incident.IncidentStatus status, Pageable pageable);

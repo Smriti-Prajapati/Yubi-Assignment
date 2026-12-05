@@ -24,6 +24,16 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
+/**
+ * Security configuration implementing least-privilege role-based access.
+ *
+ * ADMIN    — full platform control
+ * REVIEWER — compliance investigation (no policy CRUD, no simulation, no settings)
+ * VIEWER   — read-only (no mutations at all)
+ *
+ * Authorization is enforced server-side. Frontend role checks are
+ * supplementary UX only — they never replace these server-side rules.
+ */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -40,22 +50,33 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                // Public endpoints — login only. /api/auth/me requires authentication.
+
+                // ── Public ──────────────────────────────────────────────────
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/refresh").permitAll()
                 .requestMatchers("/actuator/health").permitAll()
                 .requestMatchers("/actuator/prometheus").permitAll()
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                // Admin-only endpoints
+
+                // ── ADMIN only ───────────────────────────────────────────────
+                // Policy management (create, update, enable/disable)
                 .requestMatchers(HttpMethod.POST, "/api/policies").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/policies/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PATCH, "/api/policies/*/status").hasRole("ADMIN")
-                .requestMatchers("/api/simulation/**").hasAnyRole("ADMIN", "REVIEWER")
-                // Reviewer + Admin can manage incidents
+                // Call simulation — ADMIN only (Reviewer can view but not simulate in prod)
+                .requestMatchers("/api/simulation/**").hasRole("ADMIN")
+                // Reprocessing calls — ADMIN only
+                .requestMatchers(HttpMethod.POST, "/api/calls/*/reprocess").hasRole("ADMIN")
+                // Audit logs — ADMIN + REVIEWER (Viewer cannot see full audit trail)
+                .requestMatchers("/api/audit-logs/**").hasAnyRole("ADMIN", "REVIEWER")
+
+                // ── ADMIN + REVIEWER ─────────────────────────────────────────
+                // Incident mutations
                 .requestMatchers(HttpMethod.PATCH, "/api/incidents/*/status").hasAnyRole("ADMIN", "REVIEWER")
                 .requestMatchers(HttpMethod.POST, "/api/incidents/*/assign").hasAnyRole("ADMIN", "REVIEWER")
                 .requestMatchers(HttpMethod.POST, "/api/incidents/*/notes").hasAnyRole("ADMIN", "REVIEWER")
-                // All authenticated users can read
+
+                // ── All authenticated ────────────────────────────────────────
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
@@ -71,7 +92,6 @@ public class SecurityConfig {
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
-
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;

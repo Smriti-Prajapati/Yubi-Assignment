@@ -4,7 +4,7 @@ import api from '../services/api.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useRole } from '../context/RoleContext.jsx';
 
 const PAGE_SIZE = 15;
 const STATUS_TRANSITIONS = ['OPEN', 'UNDER_REVIEW', 'RESOLVED', 'FALSE_POSITIVE'];
@@ -181,7 +181,7 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
 }
 
 export default function IncidentsPage() {
-  const { user } = useAuth();
+  const { isViewer, canEdit } = useRole();
   const [incidents, setIncidents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -191,7 +191,7 @@ export default function IncidentsPage() {
   const [totalElements, setTotalElements] = useState(0);
   const [selected, setSelected] = useState(null);
 
-  const canUpdate = user?.role === 'ADMIN' || user?.role === 'REVIEWER';
+  const canUpdate = canEdit;
 
   const fetchIncidents = useCallback(() => {
     setLoading(true);
@@ -224,6 +224,17 @@ export default function IncidentsPage() {
           {totalElements > 0 ? `${totalElements} incidents` : 'Compliance incidents requiring review'}
         </p>
       </div>
+
+      {isViewer && (
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 8,
+          background: '#FFF8E1', border: '1px solid #FFE082',
+          borderRadius: 8, padding: '10px 14px',
+          fontSize: '0.82rem', color: '#795548',
+        }}>
+          Read-only — you can view incidents but cannot update status or add notes.
+        </div>
+      )}
 
       {/* Tabs */}
       <div style={{ display: 'flex', gap: 0, borderBottom: '2px solid var(--color-border)' }}>
