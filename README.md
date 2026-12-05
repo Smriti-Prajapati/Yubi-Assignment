@@ -1,4 +1,4 @@
-# Echo — AI Voice Agent Safety & Invariant Verification Platform
+﻿# Echo — AI Voice Agent Safety & Invariant Verification Platform
 
 **Yubi Engineering Campus Challenge | Problem 4**
 
@@ -122,7 +122,7 @@ This builds the backend, starts all infrastructure (PostgreSQL, Redis, RabbitMQ)
 | Service | URL |
 |---------|-----|
 | Frontend | http://localhost:3000 |
-| Backend API | http://localhost:8080 |
+| Backend API | http://localhost:8080 (Docker) / http://localhost:8083 (local dev) |
 | API Docs | http://localhost:8080/swagger-ui.html |
 | RabbitMQ UI | http://localhost:15672 (guest/guest) |
 | Grafana | http://localhost:3001 (admin/echo) |
