@@ -28,9 +28,12 @@ function ExpandableRow({ violation, isExpanded, onToggle }) {
           {violation.policyCode || violation.type || `Violation #${violation.id}`}
         </td>
         <td style={{ padding: '12px 16px', fontSize: '0.82rem', color: 'var(--color-muted)', maxWidth: 220 }}>
-          <span style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {violation.evidence || '—'}
-          </span>
+          {(() => {
+            const text = violation.evidenceText || violation.evidence || '';
+            if (!text) return <span>—</span>;
+            const truncated = text.length > 120 ? text.slice(0, 120) + '…' : text;
+            return <code style={{ fontFamily: 'inherit', fontStyle: 'italic', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{truncated}</code>;
+          })()}
         </td>
         <td style={{ padding: '12px 16px', fontSize: '0.8rem', fontFamily: 'monospace', color: 'var(--color-coral)' }}>
           {violation.callId ? String(violation.callId).slice(-10) : '—'}
@@ -57,7 +60,7 @@ function ExpandableRow({ violation, isExpanded, onToggle }) {
                 Full Evidence
               </div>
               <p style={{ fontSize: '0.875rem', color: 'var(--color-navy)', lineHeight: 1.65, margin: 0 }}>
-                {violation.evidence || 'No evidence text available.'}
+                {violation.evidenceText || violation.evidence || 'No evidence text available.'}
               </p>
               {violation.explanation && (
                 <>

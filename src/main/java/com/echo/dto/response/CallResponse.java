@@ -22,6 +22,7 @@ public class CallResponse {
     private Integer riskScore;
     private String riskLevel;
     private Integer violationCount;
+    private String maxSeverity;
 
     public CallResponse(Call call) {
         this.id = call.getId();
@@ -40,6 +41,11 @@ public class CallResponse {
         this.riskScore = riskScore;
         this.riskLevel = riskLevel;
         this.violationCount = violationCount;
+        return this;
+    }
+
+    public CallResponse withMaxSeverity(String maxSeverity) {
+        this.maxSeverity = maxSeverity;
         return this;
     }
 }

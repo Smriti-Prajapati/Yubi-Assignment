@@ -74,6 +74,7 @@ export default function SettingsPage() {
   const components = health?.components || {};
   const dbStatus = components?.db?.status || health?.components?.datasource?.status;
   const redisStatus = components?.redis?.status;
+  const rabbitStatus = components?.rabbit?.status;
   const diskStatus = components?.diskSpace?.status;
 
   // Check if LLM evaluation is enabled (look for relevant config in health or assume from status)
@@ -131,6 +132,12 @@ export default function SettingsPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
                 <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>Redis Cache</span>
                 <HealthIndicator status={redisStatus} />
+              </div>
+            )}
+            {rabbitStatus && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
+                <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>RabbitMQ</span>
+                <HealthIndicator status={rabbitStatus} />
               </div>
             )}
             {diskStatus && (

@@ -6,30 +6,6 @@ import {
 import api from '../services/api.js';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 
-function aggregateByAgent(calls) {
-  const map = {};
-  for (const call of calls) {
-    const id = call.agentId || 'Unknown';
-    if (!map[id]) {
-      map[id] = { agentId: id, totalCalls: 0, violations: 0, totalRisk: 0, riskCount: 0 };
-    }
-    map[id].totalCalls += 1;
-    const violationCount = call.violationCount ?? call.violations?.length ?? 0;
-    map[id].violations += violationCount;
-    if (call.riskScore !== undefined && call.riskScore !== null) {
-      map[id].totalRisk += Number(call.riskScore);
-      map[id].riskCount += 1;
-    }
-  }
-  return Object.values(map).map(a => ({
-    ...a,
-    avgRisk: a.riskCount > 0 ? Math.round(a.totalRisk / a.riskCount) : 0,
-    compliancePct: a.totalCalls > 0
-      ? Math.round(((a.totalCalls - a.violations) / a.totalCalls) * 100)
-      : 100,
-  })).sort((a, b) => b.totalCalls - a.totalCalls);
-}
-
 const BAR_COLORS = ['#EE6047', '#E65100', '#F57F17', '#1565C0', '#2E7D32', '#6A1B9A'];
 
 export default function AgentPerformancePage() {
@@ -38,20 +14,15 @@ export default function AgentPerformancePage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    // Fetch all calls (up to a reasonable limit) and aggregate client-side
-    api.get('/api/calls', { params: { size: 200, page: 0 } })
-      .then(res => {
-        const data = res.data;
-        const content = data?.content || (Array.isArray(data) ? data : []);
-        setAgents(aggregateByAgent(content));
-      })
-      .catch(() => setError('Failed to load call data for agent analysis.'))
+    api.get('/api/analytics/agents')
+      .then(res => setAgents(res.data || []))
+      .catch(() => setError('Failed to load agent data.'))
       .finally(() => setLoading(false));
   }, []);
 
   const chartData = agents.slice(0, 10).map(a => ({
     name: a.agentId.length > 12 ? a.agentId.slice(-10) : a.agentId,
-    violations: a.violations,
+    violations: a.totalViolations,
   }));
 
   return (
@@ -128,8 +99,8 @@ export default function AgentPerformancePage() {
                       <td style={{ padding: '12px 16px', fontSize: '0.9rem', fontWeight: 600 }}>
                         {agent.totalCalls}
                       </td>
-                      <td style={{ padding: '12px 16px', fontSize: '0.9rem', fontWeight: 600, color: agent.violations > 0 ? '#E65100' : '#2E7D32' }}>
-                        {agent.violations}
+                      <td style={{ padding: '12px 16px', fontSize: '0.9rem', fontWeight: 600, color: agent.totalViolations > 0 ? '#E65100' : '#2E7D32' }}>
+                        {agent.totalViolations}
                       </td>
                       <td style={{ padding: '12px 16px', fontSize: '0.9rem', fontWeight: 600, color: agent.avgRisk > 50 ? '#C62828' : agent.avgRisk > 20 ? '#E65100' : '#2E7D32' }}>
                         {agent.avgRisk}

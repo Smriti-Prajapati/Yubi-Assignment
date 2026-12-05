@@ -36,4 +36,10 @@ public class AnalyticsController {
     public ResponseEntity<List<Map<String, Object>>> violationsBySeverity() {
         return ResponseEntity.ok(analyticsService.violationsBySeverity());
     }
+
+    @GetMapping("/agents")
+    @Transactional(readOnly = true)
+    public ResponseEntity<List<Map<String, Object>>> agentMetrics() {
+        return ResponseEntity.ok(analyticsService.agentMetrics());
+    }
 }

@@ -87,10 +87,17 @@ public class CallService {
         return callRepository.findAll(pageable).map(call -> {
             CallResponse response = new CallResponse(call);
             evaluationRepository.findTopByCallIdOrderByCreatedAtDesc(call.getId())
-                    .ifPresent(eval -> response.withEvaluation(
-                            eval.getRiskScore(),
-                            eval.getRiskLevel().name(),
-                            eval.getViolationCount()));
+                    .ifPresent(eval -> {
+                        response.withEvaluation(eval.getRiskScore(), eval.getRiskLevel().name(), eval.getViolationCount());
+                        // Get the highest severity violation for this call
+                        if (eval.getViolationCount() > 0) {
+                            var severities = violationRepository.findMaxSeverityForCall(
+                                    call.getId(), org.springframework.data.domain.PageRequest.of(0, 1));
+                            if (!severities.isEmpty()) {
+                                response.withMaxSeverity(severities.get(0).name());
+                            }
+                        }
+                    });
             return response;
         });
     }

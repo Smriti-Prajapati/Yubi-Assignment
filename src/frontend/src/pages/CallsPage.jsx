@@ -282,9 +282,11 @@ export default function CallsPage() {
                       {call.violationCount ?? call.violations?.length ?? 0}
                     </td>
                     <td style={{ padding: '12px 16px' }}>
-                      {call.highestSeverity || call.severity
-                        ? <SeverityBadge severity={call.highestSeverity || call.severity} />
-                        : <span style={{ color: 'var(--color-muted)', fontSize: '0.8rem' }}>—</span>}
+                      {call.maxSeverity
+                        ? <SeverityBadge severity={call.maxSeverity} />
+                        : (call.violationCount === 0 || call.violations?.length === 0)
+                          ? <SeverityBadge severity="CLEAN" />
+                          : <span style={{ color: 'var(--color-muted)', fontSize: '0.8rem' }}>—</span>}
                     </td>
                   </tr>
                 ))}

@@ -109,10 +109,10 @@ export default function DashboardPage() {
         { title: 'Total Calls',       value: overview.totalCalls       ?? 0, icon: PhoneCall,    color: '#1565C0', trend: 'up' },
         { title: 'Evaluated',          value: overview.evaluatedCalls   ?? 0, icon: CheckCircle,  color: '#2E7D32', trend: 'up' },
         { title: 'Violations',         value: overview.totalViolations  ?? 0, icon: AlertTriangle,color: '#E65100', trend: null },
-        { title: 'Critical Incidents', value: overview.criticalIncidents?? 0, icon: ShieldAlert,  color: '#C62828', trend: 'down' },
+        { title: 'Critical Incidents', value: overview.activeCriticalIncidents ?? 0, icon: ShieldAlert,  color: '#C62828', trend: 'down' },
         {
           title: 'Compliance Rate',
-          value: `${overview.complianceRate ?? 0}%`,
+          value: overview.complianceRate != null ? `${overview.complianceRate}%` : '—',
           icon: TrendingUp,
           color: '#2E7D32',
           trend: 'up',
@@ -120,8 +120,8 @@ export default function DashboardPage() {
         },
         {
           title: 'Avg Eval Time',
-          value: overview.averageEvaluationTimeMs
-            ? `${(overview.averageEvaluationTimeMs / 1000).toFixed(1)}s`
+          value: overview.avgEvaluationMs != null
+            ? `${Math.round(overview.avgEvaluationMs)}ms`
             : '—',
           icon: Clock,
           color: 'var(--color-coral)',

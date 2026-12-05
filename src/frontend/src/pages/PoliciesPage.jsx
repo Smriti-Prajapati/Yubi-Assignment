@@ -238,10 +238,25 @@ export default function PoliciesPage() {
                         {policy.name}
                       </td>
                       <td style={{ padding: '12px 16px' }}>
-                        <SeverityBadge severity={policy.severity} />
+                        <SeverityBadge severity={policy.defaultSeverity || policy.severity} />
                       </td>
                       <td style={{ padding: '12px 16px', fontSize: '0.82rem', color: 'var(--color-muted)' }}>
-                        {policy.ruleType || '—'}
+                        {(() => {
+                          const labels = {
+                            keyword_absence:  'Keyword Absence',
+                            keyword_presence: 'Keyword Presence',
+                            pattern_match:    'Pattern Match',
+                          };
+                          if (policy.detectionConfig) {
+                            try {
+                              const cfg = typeof policy.detectionConfig === 'string'
+                                ? JSON.parse(policy.detectionConfig)
+                                : policy.detectionConfig;
+                              if (cfg?.type && labels[cfg.type]) return labels[cfg.type];
+                            } catch {}
+                          }
+                          return policy.ruleType || '—';
+                        })()}
                       </td>
                       <td style={{ padding: '12px 16px' }}>
                         <span style={{

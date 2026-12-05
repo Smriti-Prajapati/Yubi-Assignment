@@ -26,4 +26,22 @@ public interface CallRepository extends JpaRepository<Call, Long>, JpaSpecificat
 
     @Query("SELECT COUNT(c) FROM Call c WHERE c.status = 'FAILED'")
     long countFailed();
+
+    /**
+     * Count calls that have zero violations — used for correct compliance rate calculation.
+     * Compliance = calls with no violations / total evaluated calls.
+     */
+    @Query("SELECT COUNT(DISTINCT e.call.id) FROM Evaluation e WHERE e.status = 'COMPLETED' AND e.violationCount = 0")
+    long countEvaluatedWithNoViolations();
+
+    /**
+     * Returns agent-level metrics: agentId, totalCalls, totalViolations, avgRisk.
+     */
+    @Query("SELECT c.agentId, COUNT(c.id), " +
+           "COALESCE(SUM(e.violationCount), 0), " +
+           "COALESCE(AVG(e.riskScore), 0) " +
+           "FROM Call c LEFT JOIN Evaluation e ON e.call.id = c.id AND e.status = 'COMPLETED' " +
+           "WHERE c.status = 'COMPLETED' " +
+           "GROUP BY c.agentId ORDER BY COUNT(c.id) DESC")
+    java.util.List<Object[]> agentMetrics();
 }
