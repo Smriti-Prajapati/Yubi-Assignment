@@ -4,7 +4,7 @@ import SeverityBadge from '../components/SeverityBadge.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useRole } from '../context/RoleContext.jsx';
-import { IconTimer, IconX, IconCaretRight, IconArrowLeft, IconHistory } from '../components/Icons.jsx';
+import { IconArrowLeft, IconCaretRight, IconHistory, IconTimer } from '../components/Icons.jsx';
 const PAGE_SIZE = 15;
 const STATUS_TRANSITIONS = ['OPEN', 'UNDER_REVIEW', 'RESOLVED', 'FALSE_POSITIVE'];
 
@@ -110,7 +110,7 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
               <textarea
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
-                placeholder="Add notes (optional)â€¦"
+                placeholder="Add notes (optional)..."
                 rows={2}
                 style={{
                   width: '100%', padding: '8px 12px', border: '1px solid var(--color-border)',
@@ -132,7 +132,7 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
                   fontSize: '0.875rem',
                 }}
               >
-                {updating ? 'Updatingâ€¦' : 'Save Status'}
+                {updating ? 'Updating...' : 'Save Status'}
               </button>
             </div>
           )}

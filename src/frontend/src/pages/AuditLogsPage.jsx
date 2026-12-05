@@ -1,7 +1,7 @@
 ﻿import React, { useEffect, useState, useCallback } from 'react';
 import api from '../services/api.js';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
-import { IconFilter, IconCaretDown, IconCaretRight, IconArrowLeft } from '../components/Icons.jsx';
+import { IconArrowLeft, IconCaretDown, IconCaretRight, IconFilter } from '../components/Icons.jsx';
 const PAGE_SIZE = 25;
 
 const ACTION_COLORS = {

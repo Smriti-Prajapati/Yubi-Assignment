@@ -1,12 +1,9 @@
-import React from 'react';
+﻿import React from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import {
-  IconDashboard, IconCalls, IconViolations, IconIncidents,
-  IconPolicies, IconAgentPerf, IconAudit, IconSettings, IconSignOut,
-} from '../components/Icons.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useRole } from '../context/RoleContext.jsx';
 import Navbar from '../components/Navbar.jsx';
+import { IconAgentPerf, IconAudit, IconCalls, IconDashboard, IconIncidents, IconPolicies, IconSettings, IconSignOut, IconViolations } from '../components/Icons.jsx';
 
 const NAV_ITEMS = [
   { label: 'Dashboard',         Icon: IconDashboard,  to: '/',          end: true },

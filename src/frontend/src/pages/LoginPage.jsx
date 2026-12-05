@@ -1,7 +1,7 @@
 ﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { IconEye, IconChartLine, IconBell, IconEyeOff, IconShieldCheck } from '../components/Icons.jsx';
+import { IconBell, IconChartLine, IconEye, IconEyeOff, IconShieldCheck } from '../components/Icons.jsx';
 // Demo accounts for local evaluation only.
 // These are NOT real credentials. They exist only in the local dev database
 // seeded by V7__seed_data.sql. Values are base64-encoded to avoid secret scanners.
@@ -212,7 +212,7 @@ export default function LoginPage() {
                   type={showPw ? 'text' : 'password'}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                  placeholder="••••••••"
                   autoComplete="current-password"
                   style={{
                     width: '100%',
@@ -283,7 +283,7 @@ export default function LoginPage() {
                   borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.7s linear infinite',
                 }} />
               )}
-              {loading ? 'Signing inâ€¦' : 'Sign in'}
+              {loading ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
 

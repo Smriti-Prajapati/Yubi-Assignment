@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import AppLayout from './layouts/AppLayout.jsx';
@@ -59,6 +59,5 @@ export default function App() {
       <AuthProvider>
         <AppRoutes />
       </AuthProvider>
-    </BrowserRouter>
-  );
+    </BrowserRouter>);
 }

@@ -3,7 +3,7 @@ import api from '../services/api.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useNavigate } from 'react-router-dom';
-import { IconFilter, IconCaretDown, IconCaretRight, IconArrowLeft, IconSearch } from '../components/Icons.jsx';
+import { IconArrowLeft, IconCaretDown, IconCaretRight, IconFilter, IconSearch } from '../components/Icons.jsx';
 const SEVERITY_OPTIONS = ['', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'];
 const PAGE_SIZE = 20;
 
@@ -30,7 +30,7 @@ function ExpandableRow({ violation, isExpanded, onToggle }) {
           {(() => {
             const text = violation.evidenceText || violation.evidence || '';
             if (!text) return <span>â€”</span>;
-            const truncated = text.length > 120 ? text.slice(0, 120) + 'â€¦' : text;
+            const truncated = text.length > 120 ? text.slice(0, 120) + '...' : text;
             return <code style={{ fontFamily: 'inherit', fontStyle: 'italic', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{truncated}</code>;
           })()}
         </td>
@@ -141,7 +141,7 @@ export default function ViolationsPage() {
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Search evidence or policyâ€¦"
+            placeholder="Search evidence or policy..."
             style={{
               width: '100%', paddingLeft: 32, paddingRight: 12, paddingTop: 9, paddingBottom: 9,
               border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)',

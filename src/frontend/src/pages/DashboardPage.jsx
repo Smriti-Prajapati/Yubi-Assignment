@@ -10,7 +10,7 @@ import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { useRole } from '../context/RoleContext.jsx';
-import { IconLock, IconTimer, IconX, IconCheckCircle, IconViolations, IconCalls, IconInfo, IconTrendUp, IconWarning } from '../components/Icons.jsx';
+import { IconCalls, IconCheckCircle, IconInfo, IconLock, IconPhone, IconShieldWarning, IconTimer, IconTrendUp, IconUser, IconViolations, IconWarning } from '../components/Icons.jsx';
 // Static week data â€” labelled clearly as sample
 const WEEK_DATA = [
   { day: 'Mon', calls: 42 },

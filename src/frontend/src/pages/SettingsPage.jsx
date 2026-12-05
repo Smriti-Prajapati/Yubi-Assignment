@@ -2,10 +2,7 @@
 import api from '../services/api.js';
 import { useRole } from '../context/RoleContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import {
-  IconLock, IconEye, IconX, IconSave, IconUser, IconEdit, IconEyeOff,
-  IconWarning, IconCpu, IconCheckCircle, IconShieldWarning, IconInfo,
-} from '../components/Icons.jsx';
+import { IconCheckCircle, IconCpu, IconDatabase, IconEdit, IconEye, IconEyeOff, IconInfo, IconLock, IconSave, IconShieldWarning, IconUser, IconWarning } from '../components/Icons.jsx';
 // â”€â”€ Sub-components â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function SectionCard({ title, icon: Icon, children }) {
@@ -454,7 +451,7 @@ function ProfileSection({ user, isViewer, onNameUpdate }) {
                     fontWeight: 600, fontSize: '0.82rem', cursor: pwSaving ? 'not-allowed' : 'pointer',
                   }}
                 >
-                  {pwSaving ? 'Savingâ€¦' : 'Save Password'}
+                  {pwSaving ? 'Saving...' : 'Save Password'}
                 </button>
                 <button
                   onClick={() => { setChangingPw(false); setPwForm({ current: '', newPw: '', confirm: '' }); setPwError(''); }}
@@ -559,7 +556,7 @@ export default function SettingsPage() {
         {healthLoading ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--color-muted)', fontSize: '0.875rem' }}>
             <div style={{ width: 16, height: 16, border: '2px solid var(--color-border)', borderTopColor: 'var(--color-coral)', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
-            Loading health statusâ€¦
+            Loading health status...
           </div>
         ) : healthError ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#E65100', fontSize: '0.875rem' }}>

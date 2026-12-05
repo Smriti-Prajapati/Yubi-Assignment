@@ -3,7 +3,7 @@ import api from '../services/api.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useRole } from '../context/RoleContext.jsx';
-import { IconX, IconCaretDown, IconCheckCircle, IconPlus } from '../components/Icons.jsx';
+import { IconCaretDown, IconCheckCircle, IconPlus } from '../components/Icons.jsx';
 const SEVERITY_OPTIONS = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
 const EMPTY_FORM = { code: '', name: '', description: '', severity: 'MEDIUM', ruleType: 'LLM', ruleContent: '', enabled: true };
 
@@ -62,7 +62,7 @@ function CreatePolicyModal({ onClose, onCreated }) {
               value={form.description}
               onChange={e => set('description', e.target.value)}
               rows={3}
-              placeholder="Policy descriptionâ€¦"
+              placeholder="Policy description..."
               style={{ padding: '9px 12px', border: '1px solid var(--color-border)', borderRadius: 8, fontSize: '0.875rem', resize: 'vertical', fontFamily: 'var(--font-sans)' }}
             />
           </div>
@@ -88,7 +88,7 @@ function CreatePolicyModal({ onClose, onCreated }) {
               value={form.ruleContent}
               onChange={e => set('ruleContent', e.target.value)}
               rows={3}
-              placeholder="Rule definition or promptâ€¦"
+              placeholder="Rule definition or prompt..."
               style={{ padding: '9px 12px', border: '1px solid var(--color-border)', borderRadius: 8, fontSize: '0.875rem', resize: 'vertical', fontFamily: 'var(--font-sans)' }}
             />
           </div>
@@ -100,7 +100,7 @@ function CreatePolicyModal({ onClose, onCreated }) {
           <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
             <button type="button" onClick={onClose} style={{ flex: 1, padding: '10px', background: 'var(--color-light-grey)', border: '1px solid var(--color-border)', borderRadius: 8, fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
             <button type="submit" disabled={loading} style={{ flex: 1, padding: '10px', background: loading ? '#ccc' : 'var(--color-coral)', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer' }}>
-              {loading ? 'Creatingâ€¦' : 'Create Policy'}
+              {loading ? 'Creating...' : 'Create Policy'}
             </button>
           </div>
         </form>

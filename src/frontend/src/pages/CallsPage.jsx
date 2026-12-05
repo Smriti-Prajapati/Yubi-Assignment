@@ -5,7 +5,7 @@ import StatusBadge from '../components/StatusBadge.jsx';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { IconFilter, IconX, IconCaretRight, IconArrowLeft, IconSync, IconSearch } from '../components/Icons.jsx';
+import { IconArrowLeft, IconCaretRight, IconFilter, IconSearch, IconSync } from '../components/Icons.jsx';
 const STATUS_OPTIONS  = ['', 'PENDING', 'QUEUED', 'EVALUATING', 'COMPLETED', 'FAILED'];
 const SEVERITY_OPTIONS = ['', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'];
 const SCENARIOS       = ['MISSELLING', 'PRESSURE_TACTICS', 'UNDISCLOSED_FEES', 'REGULATORY_BREACH', 'INAPPROPRIATE_ADVICE'];
@@ -104,7 +104,7 @@ function SimulateModal({ onClose, onSubmit }) {
                 Cancel
               </button>
               <button type="submit" disabled={loading} style={{ flex: 1, padding: '10px', background: 'var(--color-coral)', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer' }}>
-                {loading ? 'Simulatingâ€¦' : 'Run Simulation'}
+                {loading ? 'Simulating...' : 'Run Simulation'}
               </button>
             </div>
           </form>
@@ -199,7 +199,7 @@ export default function CallsPage() {
           <input
             value={search}
             onChange={e => { setSearch(e.target.value); setPage(0); }}
-            placeholder="Search by agent IDâ€¦"
+            placeholder="Search by agent ID..."
             style={{
               width: '100%', paddingLeft: 32, paddingRight: 12, paddingTop: 9, paddingBottom: 9,
               border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)',

@@ -1,12 +1,8 @@
 ﻿import React, { useEffect, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import {
-  IconBell, IconSearch, IconUserCircle, IconSettings,
-  IconSignOut, IconCaretDown, IconShieldWarning, IconWarning,
-  IconInfo, IconX, IconCheckAll, IconCaretRight,
-} from './Icons.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import api from '../services/api.js';
+import { IconBell, IconCaretDown, IconCaretRight, IconCheckAll, IconInfo, IconSearch, IconSettings, IconShieldWarning, IconSignOut, IconUserCircle, IconWarning } from '../components/Icons.jsx';
 const ROUTE_LABELS = {
   '/':           'Dashboard',
   '/calls':      'Call Monitoring',
@@ -318,7 +314,7 @@ function SearchBar() {
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onKeyDown={handleKey}
-          placeholder="Search calls, agentsâ€¦"
+          placeholder="Search calls, agents..."
           style={{
             background: 'none', border: 'none', outline: 'none',
             color: '#fff', fontSize: '0.8rem', width: '100%',
