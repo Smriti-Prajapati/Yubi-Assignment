@@ -170,10 +170,14 @@ export default function PoliciesPage() {
   const handleToggle = async (policy) => {
     setTogglingId(policy.id);
     try {
-      await api.patch(`/api/policies/${policy.id}`, { enabled: !policy.enabled });
-      setPolicies(prev => prev.map(p => p.id === policy.id ? { ...p, enabled: !p.enabled } : p));
-    } catch {
-      /* ignore */
+      await api.patch(`/api/policies/${policy.id}/status`, null, {
+        params: { enabled: !policy.enabled }
+      });
+      setPolicies(prev => prev.map(p =>
+        p.id === policy.id ? { ...p, enabled: !p.enabled } : p
+      ));
+    } catch (err) {
+      console.error('Toggle failed:', err?.response?.data || err.message);
     } finally {
       setTogglingId(null);
     }

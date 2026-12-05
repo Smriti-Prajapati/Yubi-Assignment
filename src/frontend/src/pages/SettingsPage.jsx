@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle, XCircle, AlertTriangle, User, Server, Cpu, Shield, Lock } from 'lucide-react';
+import {
+  CheckCircle, XCircle, AlertTriangle, User, Server, Cpu, Shield,
+  Lock, Eye, EyeOff, Edit2, Save, X, Database, Activity,
+} from 'lucide-react';
 import api from '../services/api.js';
 import { useRole } from '../context/RoleContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+
+// ── Sub-components ────────────────────────────────────────────────────────────
 
 function SectionCard({ title, icon: Icon, children }) {
   return (
@@ -12,7 +17,12 @@ function SectionCard({ title, icon: Icon, children }) {
       boxShadow: '0 1px 4px var(--color-shadow)',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--color-light-grey)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-coral)', flexShrink: 0 }}>
+        <div style={{
+          width: 36, height: 36, borderRadius: 10,
+          background: 'var(--color-light-grey)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: 'var(--color-coral)', flexShrink: 0,
+        }}>
           <Icon size={18} />
         </div>
         <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--color-navy)' }}>{title}</h3>
@@ -24,74 +34,318 @@ function SectionCard({ title, icon: Icon, children }) {
 
 function InfoRow({ label, value, mono }) {
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
+    <div style={{
+      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+      padding: '10px 0', borderBottom: '1px solid var(--color-border)',
+    }}>
       <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>{label}</span>
-      <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)', fontFamily: mono ? 'monospace' : undefined }}>
+      <span style={{
+        fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)',
+        fontFamily: mono ? 'monospace' : undefined,
+      }}>
         {value ?? '—'}
       </span>
     </div>
   );
 }
 
-function HealthIndicator({ status }) {
+function HealthIndicator({ label, status }) {
   const up = status === 'UP';
   const unknown = !status;
   const Icon = up ? CheckCircle : unknown ? AlertTriangle : XCircle;
   const color = up ? '#2E7D32' : unknown ? '#E65100' : '#C62828';
-  const label = up ? 'Healthy' : unknown ? 'Unknown' : 'Down';
+  const text = up ? 'Healthy' : unknown ? 'Unknown' : 'Down';
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      <Icon size={18} style={{ color }} />
-      <span style={{ fontSize: '0.875rem', fontWeight: 600, color }}>{label}</span>
+    <div style={{
+      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+      padding: '10px 0', borderBottom: '1px solid var(--color-border)',
+    }}>
+      <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>{label}</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <Icon size={16} style={{ color }} />
+        <span style={{ fontSize: '0.875rem', fontWeight: 600, color }}>{text}</span>
+      </div>
     </div>
   );
 }
 
+function StatusPill({ active, labelOn = 'Enabled', labelOff = 'Disabled' }) {
+  return (
+    <span style={{
+      padding: '3px 12px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700,
+      textTransform: 'uppercase', letterSpacing: '0.4px',
+      background: active ? 'var(--color-soft-green)' : 'var(--color-light-grey)',
+      color: active ? '#2E7D32' : 'var(--color-muted)',
+    }}>
+      {active ? labelOn : labelOff}
+    </span>
+  );
+}
+
+// ── Profile Section ───────────────────────────────────────────────────────────
+
+function ProfileSection({ user, isViewer, onNameUpdate }) {
+  const [editingName, setEditingName] = useState(false);
+  const [nameVal, setNameVal] = useState(user?.fullName || '');
+  const [nameSaving, setNameSaving] = useState(false);
+  const [nameError, setNameError] = useState('');
+  const [nameSuccess, setNameSuccess] = useState('');
+
+  const [changingPw, setChangingPw] = useState(false);
+  const [pwForm, setPwForm] = useState({ current: '', newPw: '', confirm: '' });
+  const [showPw, setShowPw] = useState({ current: false, newPw: false, confirm: false });
+  const [pwSaving, setPwSaving] = useState(false);
+  const [pwError, setPwError] = useState('');
+  const [pwSuccess, setPwSuccess] = useState('');
+
+  const roleBadgeStyle = {
+    ADMIN:    { bg: '#FDE8E8', color: '#C62828' },
+    REVIEWER: { bg: '#E3F2FD', color: '#1565C0' },
+    VIEWER:   { bg: '#F2F3F5', color: '#737986' },
+  }[user?.role] || { bg: '#F2F3F5', color: '#737986' };
+
+  const saveName = async () => {
+    if (!nameVal.trim()) { setNameError('Name cannot be empty'); return; }
+    setNameSaving(true);
+    setNameError('');
+    try {
+      await api.patch('/api/settings/profile/name', { fullName: nameVal.trim() });
+      setNameSuccess('Name updated!');
+      setEditingName(false);
+      onNameUpdate(nameVal.trim());
+      setTimeout(() => setNameSuccess(''), 3000);
+    } catch (err) {
+      setNameError(err?.response?.data?.message || 'Failed to update name');
+    } finally {
+      setNameSaving(false);
+    }
+  };
+
+  const savePassword = async () => {
+    if (!pwForm.current) { setPwError('Enter your current password'); return; }
+    if (pwForm.newPw.length < 8) { setPwError('New password must be at least 8 characters'); return; }
+    if (pwForm.newPw !== pwForm.confirm) { setPwError('Passwords do not match'); return; }
+    setPwSaving(true);
+    setPwError('');
+    try {
+      await api.post('/api/settings/profile/change-password', {
+        currentPassword: pwForm.current,
+        newPassword: pwForm.newPw,
+      });
+      setPwSuccess('Password changed successfully!');
+      setChangingPw(false);
+      setPwForm({ current: '', newPw: '', confirm: '' });
+      setTimeout(() => setPwSuccess(''), 4000);
+    } catch (err) {
+      setPwError(err?.response?.data?.message || 'Failed to change password');
+    } finally {
+      setPwSaving(false);
+    }
+  };
+
+  const pwInput = (key, placeholder) => (
+    <div style={{ position: 'relative' }}>
+      <input
+        type={showPw[key] ? 'text' : 'password'}
+        value={pwForm[key]}
+        onChange={e => setPwForm(f => ({ ...f, [key]: e.target.value }))}
+        placeholder={placeholder}
+        style={{
+          width: '100%', padding: '9px 40px 9px 12px', boxSizing: 'border-box',
+          border: '1px solid var(--color-border)', borderRadius: 8,
+          fontSize: '0.875rem', background: '#fff', outline: 'none',
+        }}
+        onFocus={e => (e.target.style.borderColor = 'var(--color-coral)')}
+        onBlur={e => (e.target.style.borderColor = 'var(--color-border)')}
+      />
+      <button
+        type="button"
+        onClick={() => setShowPw(s => ({ ...s, [key]: !s[key] }))}
+        style={{
+          position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)',
+          background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)',
+        }}
+      >
+        {showPw[key] ? <EyeOff size={15} /> : <Eye size={15} />}
+      </button>
+    </div>
+  );
+
+  return (
+    <SectionCard title="Profile" icon={User}>
+      {/* Name row */}
+      <div style={{
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        padding: '10px 0', borderBottom: '1px solid var(--color-border)',
+      }}>
+        <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>Full Name</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          {editingName ? (
+            <>
+              <input
+                value={nameVal}
+                onChange={e => setNameVal(e.target.value)}
+                onKeyDown={e => { if (e.key === 'Enter') saveName(); if (e.key === 'Escape') setEditingName(false); }}
+                autoFocus
+                style={{
+                  padding: '5px 10px', border: '1px solid var(--color-coral)',
+                  borderRadius: 6, fontSize: '0.875rem', outline: 'none',
+                }}
+              />
+              <button onClick={saveName} disabled={nameSaving} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2E7D32' }}>
+                <Save size={16} />
+              </button>
+              <button onClick={() => { setEditingName(false); setNameVal(user?.fullName || ''); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)' }}>
+                <X size={16} />
+              </button>
+            </>
+          ) : (
+            <>
+              <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)' }}>
+                {user?.fullName || '—'}
+              </span>
+              {!isViewer && (
+                <button
+                  onClick={() => { setEditingName(true); setNameVal(user?.fullName || ''); }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)' }}
+                  title="Edit name"
+                >
+                  <Edit2 size={14} />
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+      {nameError && <div style={{ color: '#C62828', fontSize: '0.78rem', padding: '4px 0' }}>{nameError}</div>}
+      {nameSuccess && <div style={{ color: '#2E7D32', fontSize: '0.78rem', padding: '4px 0' }}>{nameSuccess}</div>}
+
+      <InfoRow label="Email" value={user?.email} mono />
+
+      {/* Role row */}
+      <div style={{
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        padding: '10px 0', borderBottom: '1px solid var(--color-border)',
+      }}>
+        <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>Role</span>
+        {user?.role && (
+          <span style={{
+            fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase',
+            letterSpacing: '0.5px', padding: '3px 10px', borderRadius: 20,
+            background: roleBadgeStyle.bg, color: roleBadgeStyle.color,
+          }}>
+            {user.role}
+          </span>
+        )}
+      </div>
+
+      {/* Change password */}
+      {!isViewer && (
+        <div style={{ padding: '12px 0' }}>
+          {!changingPw ? (
+            <button
+              onClick={() => setChangingPw(true)}
+              style={{
+                padding: '8px 16px', border: '1px solid var(--color-border)',
+                borderRadius: 8, background: 'none', cursor: 'pointer',
+                fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-navy)',
+                transition: 'all 0.15s',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-coral)'; e.currentTarget.style.color = 'var(--color-coral)'; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--color-border)'; e.currentTarget.style.color = 'var(--color-navy)'; }}
+            >
+              Change Password
+            </button>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '4px 0' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-navy)', marginBottom: 2 }}>
+                Change Password
+              </div>
+              {pwInput('current', 'Current password')}
+              {pwInput('newPw', 'New password (min 8 characters)')}
+              {pwInput('confirm', 'Confirm new password')}
+              {pwError && <div style={{ color: '#C62828', fontSize: '0.78rem' }}>{pwError}</div>}
+              {pwSuccess && <div style={{ color: '#2E7D32', fontSize: '0.78rem' }}>{pwSuccess}</div>}
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button
+                  onClick={savePassword}
+                  disabled={pwSaving}
+                  style={{
+                    padding: '8px 18px', background: pwSaving ? '#ccc' : 'var(--color-coral)',
+                    color: '#fff', border: 'none', borderRadius: 8,
+                    fontWeight: 600, fontSize: '0.82rem', cursor: pwSaving ? 'not-allowed' : 'pointer',
+                  }}
+                >
+                  {pwSaving ? 'Saving…' : 'Save Password'}
+                </button>
+                <button
+                  onClick={() => { setChangingPw(false); setPwForm({ current: '', newPw: '', confirm: '' }); setPwError(''); }}
+                  style={{
+                    padding: '8px 18px', background: 'var(--color-light-grey)',
+                    border: '1px solid var(--color-border)', borderRadius: 8,
+                    fontWeight: 600, fontSize: '0.82rem', cursor: 'pointer',
+                  }}
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </SectionCard>
+  );
+}
+
+// ── Main Page ─────────────────────────────────────────────────────────────────
+
 export default function SettingsPage() {
-  const { user } = useAuth();
+  const { user, login } = useAuth();
   const { isViewer, isReviewer, isAdmin } = useRole();
+
   const [health, setHealth] = useState(null);
   const [healthLoading, setHealthLoading] = useState(true);
   const [healthError, setHealthError] = useState(false);
+
+  const [config, setConfig] = useState(null);
+  const [configLoading, setConfigLoading] = useState(true);
+
+  // Local user state so profile edits update the display immediately
+  const [localUser, setLocalUser] = useState(user);
+  useEffect(() => { setLocalUser(user); }, [user]);
 
   useEffect(() => {
     api.get('/actuator/health')
       .then(res => setHealth(res.data))
       .catch(() => setHealthError(true))
       .finally(() => setHealthLoading(false));
+
+    api.get('/api/settings/config')
+      .then(res => setConfig(res.data))
+      .catch(() => {})
+      .finally(() => setConfigLoading(false));
   }, []);
 
-  const roleBadgeStyle = (role) => {
-    const styles = {
-      ADMIN:    { bg: '#FDE8E8', color: '#C62828' },
-      REVIEWER: { bg: '#E3F2FD', color: '#1565C0' },
-      VIEWER:   { bg: '#F2F3F5', color: '#737986' },
-    };
-    return styles[role] || styles.VIEWER;
-  };
-
-  const rbs = roleBadgeStyle(user?.role);
-
-  // Parse health components
   const components = health?.components || {};
-  const dbStatus = components?.db?.status || health?.components?.datasource?.status;
+  const dbStatus    = components?.db?.status;
   const redisStatus = components?.redis?.status;
   const rabbitStatus = components?.rabbit?.status;
-  const diskStatus = components?.diskSpace?.status;
+  const diskStatus  = components?.diskSpace?.status;
 
-  // Check if LLM evaluation is enabled (look for relevant config in health or assume from status)
-  const llmStatus = components?.llm?.status || (health?.status === 'UP' ? 'CONFIGURED' : null);
+  const handleNameUpdate = (newName) => {
+    setLocalUser(u => ({ ...u, fullName: newName }));
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20, animation: 'fadeIn 0.25s ease', maxWidth: 760 }}>
       <div>
         <h1 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: 4 }}>Settings</h1>
         <p style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>
-          System configuration and account information
+          Account profile, system health and configuration
         </p>
       </div>
 
-      {/* Role-based banners */}
+      {/* Role banners */}
       {isViewer && (
         <div style={{
           display: 'flex', alignItems: 'center', gap: 8,
@@ -111,26 +365,18 @@ export default function SettingsPage() {
           fontSize: '0.82rem', color: '#1565C0',
         }}>
           <Lock size={15} style={{ flexShrink: 0 }} />
-          System configuration requires Admin access.
+          System configuration requires Admin access. You can update your profile below.
         </div>
       )}
 
-      {/* Profile */}
-      <SectionCard title="Profile" icon={User}>
-        <InfoRow label="Name" value={user?.name || '—'} />
-        <InfoRow label="Email" value={user?.email || '—'} mono />
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
-          <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>Role</span>
-          {user?.role && (
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', padding: '3px 10px', borderRadius: 20, background: rbs.bg, color: rbs.color }}>
-              {user.role}
-            </span>
-          )}
-        </div>
-        <InfoRow label="User ID" value={user?.id} mono />
-      </SectionCard>
+      {/* Profile — everyone can view, non-viewers can edit */}
+      <ProfileSection
+        user={localUser}
+        isViewer={isViewer}
+        onNameUpdate={handleNameUpdate}
+      />
 
-      {/* System Health */}
+      {/* System Health — always shown */}
       <SectionCard title="System Health" icon={Server}>
         {healthLoading ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--color-muted)', fontSize: '0.875rem' }}>
@@ -139,99 +385,137 @@ export default function SettingsPage() {
           </div>
         ) : healthError ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#E65100', fontSize: '0.875rem' }}>
-            <AlertTriangle size={16} />
-            Health endpoint unavailable — backend may be offline
+            <AlertTriangle size={16} /> Health endpoint unavailable
           </div>
         ) : (
           <>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
-              <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>Overall Status</span>
-              <HealthIndicator status={health?.status} />
-            </div>
-            {dbStatus && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
-                <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>Database</span>
-                <HealthIndicator status={dbStatus} />
-              </div>
-            )}
-            {redisStatus && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
-                <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>Redis Cache</span>
-                <HealthIndicator status={redisStatus} />
-              </div>
-            )}
-            {rabbitStatus && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
-                <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>RabbitMQ</span>
-                <HealthIndicator status={rabbitStatus} />
-              </div>
-            )}
-            {diskStatus && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
-                <span style={{ fontSize: '0.875rem', color: 'var(--color-muted)', fontWeight: 500 }}>Disk Space</span>
-                <HealthIndicator status={diskStatus} />
-              </div>
-            )}
-            {Object.keys(components).length === 0 && (
-              <div style={{ padding: '10px 0', fontSize: '0.875rem', color: 'var(--color-muted)' }}>
-                No component details available
-              </div>
-            )}
+            <HealthIndicator label="Overall Status" status={health?.status} />
+            <HealthIndicator label="PostgreSQL Database" status={dbStatus} />
+            <HealthIndicator label="Redis Cache"         status={redisStatus} />
+            <HealthIndicator label="RabbitMQ"            status={rabbitStatus} />
+            <HealthIndicator label="Disk Space"          status={diskStatus} />
           </>
         )}
       </SectionCard>
 
-      {/* Evaluation Config */}
-      <SectionCard title="Evaluation Configuration" icon={Cpu}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
-          <div>
-            <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)', marginBottom: 2 }}>LLM Evaluation</div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--color-muted)' }}>AI-powered conversational analysis</div>
-          </div>
-          <span style={{
-            padding: '3px 12px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700,
-            textTransform: 'uppercase', letterSpacing: '0.4px',
-            background: llmStatus ? 'var(--color-soft-green)' : 'var(--color-light-grey)',
-            color: llmStatus ? '#2E7D32' : 'var(--color-muted)',
-          }}>
-            {llmStatus ? 'Enabled' : 'Unknown'}
-          </span>
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
-          <div>
-            <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)', marginBottom: 2 }}>Deterministic Evaluation</div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--color-muted)' }}>Rule-based regex/keyword matching</div>
-          </div>
-          <span style={{ padding: '3px 12px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.4px', background: 'var(--color-soft-green)', color: '#2E7D32' }}>
-            Enabled
-          </span>
-        </div>
-      </SectionCard>
+      {/* Evaluation Config — admin + reviewer */}
+      {!isViewer && (
+        <SectionCard title="Evaluation Configuration" icon={Cpu}>
+          {configLoading ? (
+            <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>Loading…</div>
+          ) : config ? (
+            <>
+              <div style={{
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                padding: '10px 0', borderBottom: '1px solid var(--color-border)',
+              }}>
+                <div>
+                  <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)', marginBottom: 2 }}>
+                    Deterministic Rule Engine
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--color-muted)' }}>
+                    Keyword absence, keyword presence, pattern matching
+                  </div>
+                </div>
+                <StatusPill active={config.evaluation?.deterministicEnabled} />
+              </div>
+              <div style={{
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                padding: '10px 0', borderBottom: '1px solid var(--color-border)',
+              }}>
+                <div>
+                  <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)', marginBottom: 2 }}>
+                    LLM Contextual Evaluation
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--color-muted)' }}>
+                    {config.evaluation?.llmEnabled
+                      ? `Model: ${config.evaluation.llmModel}`
+                      : 'Not configured — set LLM_ENABLED=true and LLM_API_KEY in environment'}
+                  </div>
+                </div>
+                <StatusPill active={config.evaluation?.llmEnabled} labelOn="Enabled" labelOff="Disabled" />
+              </div>
+            </>
+          ) : (
+            <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>
+              Configuration unavailable
+            </div>
+          )}
+        </SectionCard>
+      )}
 
       {/* Risk Thresholds */}
-      <SectionCard title="Risk Thresholds" icon={Shield}>
+      <SectionCard title="Risk Scoring" icon={Shield}>
         <p style={{ fontSize: '0.82rem', color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.6 }}>
-          Risk scores are calculated per call based on detected violations, their severity, and policy weights.
+          Violation severity weights and risk classification thresholds used by the evaluation pipeline.
         </p>
-        {[
-          { label: 'Low Risk',    range: '0 – 20',  color: '#2E7D32', bg: 'var(--color-soft-green)' },
-          { label: 'Medium Risk', range: '21 – 50', color: '#E65100', bg: '#FFF3E0' },
-          { label: 'High Risk',   range: '51 – 100',color: '#C62828', bg: '#FDE8E8' },
-        ].map(item => (
-          <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}>
-            <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)' }}>{item.label}</span>
-            <span style={{ padding: '3px 12px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700, background: item.bg, color: item.color }}>
-              {item.range}
-            </span>
-          </div>
-        ))}
+        {config ? (
+          <>
+            {/* Weights */}
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 10 }}>
+                Severity Weights
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
+                {[
+                  { label: 'CRITICAL', value: config.riskScoring?.criticalWeight, color: '#C62828', bg: '#FDE8E8' },
+                  { label: 'HIGH',     value: config.riskScoring?.highWeight,     color: '#E65100', bg: '#FFF3E0' },
+                  { label: 'MEDIUM',   value: config.riskScoring?.mediumWeight,   color: '#F57F17', bg: '#FFF8E1' },
+                  { label: 'LOW',      value: config.riskScoring?.lowWeight,      color: '#2E7D32', bg: '#E8F2E5' },
+                ].map(({ label, value, color, bg }) => (
+                  <div key={label} style={{ padding: '10px 12px', borderRadius: 8, background: bg, textAlign: 'center' }}>
+                    <div style={{ fontSize: '0.68rem', fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 4 }}>{label}</div>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color }}>{value ?? '—'} pts</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/* Risk bands */}
+            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 10 }}>
+              Score Bands
+            </div>
+            {[
+              { label: 'Low',      range: '0–19',   color: '#2E7D32', bg: '#E8F2E5' },
+              { label: 'Medium',   range: '20–49',  color: '#E65100', bg: '#FFF3E0' },
+              { label: 'High',     range: '50–79',  color: '#C62828', bg: '#FDE8E8' },
+              { label: 'Critical', range: '80–100', color: '#B71C1C', bg: '#FFEBEE' },
+            ].map(({ label, range, color, bg }) => (
+              <div key={label} style={{
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                padding: '8px 0', borderBottom: '1px solid var(--color-border)',
+              }}>
+                <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)' }}>{label}</span>
+                <span style={{ padding: '3px 12px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700, background: bg, color }}>
+                  {range}
+                </span>
+              </div>
+            ))}
+          </>
+        ) : (
+          <>
+            {[
+              { label: 'Low Risk',      range: '0 – 19',   color: '#2E7D32', bg: 'var(--color-soft-green)' },
+              { label: 'Medium Risk',   range: '20 – 49',  color: '#E65100', bg: '#FFF3E0' },
+              { label: 'High Risk',     range: '50 – 79',  color: '#C62828', bg: '#FDE8E8' },
+              { label: 'Critical Risk', range: '80 – 100', color: '#B71C1C', bg: '#FFEBEE' },
+            ].map(item => (
+              <div key={item.label} style={{
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                padding: '8px 0', borderBottom: '1px solid var(--color-border)',
+              }}>
+                <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)' }}>{item.label}</span>
+                <span style={{ padding: '3px 12px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700, background: item.bg, color: item.color }}>{item.range}</span>
+              </div>
+            ))}
+          </>
+        )}
       </SectionCard>
 
       {/* Role Permissions — admin only */}
       {isAdmin && (
         <SectionCard title="Role Permissions" icon={Lock}>
           <p style={{ fontSize: '0.82rem', color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.6 }}>
-            Summary of what each role can do in the platform.
+            Server-side access control applied to every API request.
           </p>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
@@ -250,15 +534,15 @@ export default function SettingsPage() {
               <tbody>
                 {[
                   ['View calls & violations', '✓', '✓', '✓'],
-                  ['View incidents', '✓', '✓', '✓'],
-                  ['Update incident status', '✓', '✓', '—'],
-                  ['Add notes to incidents', '✓', '✓', '—'],
-                  ['View policies', '✓', '✓', '✓'],
-                  ['Create / edit policies', '✓', '—', '—'],
-                  ['Toggle policy enabled/disabled', '✓', '—', '—'],
-                  ['View audit logs', '✓', '✓', '—'],
-                  ['Access settings', '✓', '—', '—'],
-                  ['Run simulations', '✓', '—', '—'],
+                  ['View incidents',           '✓', '✓', '✓'],
+                  ['Update incident status',   '✓', '✓', '—'],
+                  ['Add notes to incidents',   '✓', '✓', '—'],
+                  ['View policies',            '✓', '✓', '✓'],
+                  ['Create / edit policies',   '✓', '—', '—'],
+                  ['Toggle policy on/off',     '✓', '—', '—'],
+                  ['View audit logs',          '✓', '✓', '—'],
+                  ['Access settings',          '✓', '✓', '—'],
+                  ['Run simulations',          '✓', '—', '—'],
                 ].map(([perm, admin, reviewer, viewer]) => (
                   <tr key={perm} style={{ borderBottom: '1px solid var(--color-border)' }}>
                     <td style={{ padding: '9px 12px', fontWeight: 500, color: 'var(--color-navy)' }}>{perm}</td>
