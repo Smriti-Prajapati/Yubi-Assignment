@@ -237,7 +237,7 @@ export default function CallDetailPage() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             <MetaItem icon={User}     label="Agent ID"      value={call.agentId} />
             <MetaItem icon={Phone}    label="Customer ID"   value={call.customerId} />
-            <MetaItem icon={Clock}    label="Duration"      value={call.durationSeconds ? `${Math.floor(call.durationSeconds/60)}m ${call.durationSeconds%60}s` : null} />
+            <MetaItem icon={IconTimer}    label="Duration"      value={call.durationSeconds ? `${Math.floor(call.durationSeconds/60)}m ${call.durationSeconds%60}s` : null} />
             <MetaItem icon={Calendar} label="Timestamp"     value={call.timestamp ? new Date(call.timestamp).toLocaleString() : null} />
           </div>
           {call.channel && (

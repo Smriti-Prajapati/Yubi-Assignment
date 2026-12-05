@@ -205,9 +205,9 @@ function ProfileDropdown({ user, onLogout, onClose }) {
     : (user?.email?.[0] || 'U').toUpperCase();
 
   const items = [
-    { icon: CircleUserRound, label: 'Profile', action: () => { navigate('/settings'); onClose(); } },
+    { icon: IconUserCircle, label: 'Profile', action: () => { navigate('/settings'); onClose(); } },
     { icon: IconSettings, label: 'Account Settings', action: () => { navigate('/settings'); onClose(); } },
-    { icon: LogOut, label: 'Logout', action: onLogout, danger: true },
+    { icon: IconSignOut, label: 'IconSignOut', action: onLogout, danger: true },
   ];
 
   return (
@@ -363,7 +363,7 @@ function SearchBar() {
 
 /* â”€â”€ Main Navbar â”€â”€ */
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, IconSignOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -389,7 +389,7 @@ export default function Navbar() {
     : (user?.email?.[0] || 'U').toUpperCase();
 
   const handleLogout = () => {
-    logout();
+    IconSignOut();
     navigate('/login');
   };
 
@@ -505,7 +505,7 @@ export default function Navbar() {
             </span>
             <RolePill role={user?.role} />
           </div>
-          <ChevronDown
+          <IconCaretDown
             size={13}
             weight="regular"
             style={{

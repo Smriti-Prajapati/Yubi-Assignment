@@ -365,7 +365,7 @@ function ReviewerDashboard() {
         {
           title: 'Unassigned Incidents',
           value: data.unassignedIncidents ?? 0,
-          icon: Users, color: '#E65100', trend: null,
+          icon: IconUser, color: '#E65100', trend: null,
         },
         {
           title: 'Critical Violations',

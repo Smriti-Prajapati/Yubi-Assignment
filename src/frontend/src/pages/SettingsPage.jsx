@@ -555,7 +555,7 @@ export default function SettingsPage() {
       />
 
       {/* System Health â€” always shown */}
-      <SectionCard title="System Health" icon={Server}>
+      <SectionCard title="System Health" icon={IconDatabase}>
         {healthLoading ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--color-muted)', fontSize: '0.875rem' }}>
             <div style={{ width: 16, height: 16, border: '2px solid var(--color-border)', borderTopColor: 'var(--color-coral)', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
@@ -651,7 +651,7 @@ export default function SettingsPage() {
       {isAdmin && (
         <SectionCard title="Role Permissions" icon={Lock}>
           <p style={{ fontSize: '0.82rem', color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.6 }}>
-            Server-side access control applied to every API request.
+            IconDatabase-side access control applied to every API request.
           </p>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>

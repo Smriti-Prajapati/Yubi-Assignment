@@ -136,7 +136,7 @@ export default function LoginPage() {
             {[
               { icon: IconShieldCheck,   text: 'Real-time policy compliance checking' },
               { icon: IconChartLine, text: 'Automated risk scoring on every call' },
-              { icon: Bell,     text: 'Instant incident alerts and tracking' },
+              { icon: IconBell,     text: 'Instant incident alerts and tracking' },
             ].map(({ icon: Icon, text }) => (
               <div key={text} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{
