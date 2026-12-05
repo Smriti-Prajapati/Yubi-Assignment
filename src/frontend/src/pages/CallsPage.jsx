@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Search, ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
 import api from '../services/api.js';
 import StatusBadge from '../components/StatusBadge.jsx';
@@ -118,16 +118,25 @@ function SimulateModal({ onClose, onSubmit }) {
 export default function CallsPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [searchParams] = useSearchParams();
+
   const [calls, setCalls] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(searchParams.get('search') || '');
   const [statusFilter, setStatusFilter] = useState('');
   const [severityFilter, setSeverityFilter] = useState('');
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [totalElements, setTotalElements] = useState(0);
   const [showSimulate, setShowSimulate] = useState(false);
+
+  // When the URL search param changes (e.g. from navbar search), update the input
+  useEffect(() => {
+    const q = searchParams.get('search') || '';
+    setSearch(q);
+    setPage(0);
+  }, [searchParams.get('search')]);
 
   const fetchCalls = useCallback(() => {
     setLoading(true);

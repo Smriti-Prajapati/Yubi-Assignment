@@ -279,17 +279,37 @@ function ProfileDropdown({ user, onLogout, onClose }) {
 function SearchBar() {
   const [focused, setFocused] = useState(false);
   const [val, setVal] = useState('');
+  const navigate = useNavigate();
+
+  const handleSearch = () => {
+    const q = val.trim();
+    if (!q) return;
+    // Navigate to calls page with search query as URL param
+    navigate(`/calls?search=${encodeURIComponent(q)}`);
+    setVal('');
+    setFocused(false);
+    document.getElementById('nav-search')?.blur();
+  };
+
+  const handleKey = (e) => {
+    if (e.key === 'Enter') handleSearch();
+    if (e.key === 'Escape') {
+      setVal('');
+      document.getElementById('nav-search')?.blur();
+    }
+  };
 
   return (
     <div style={{ position: 'relative' }}>
-      <div style={{
-        display: 'flex', alignItems: 'center', gap: 8,
-        background: focused ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.08)',
-        border: `1px solid ${focused ? 'rgba(255,255,255,0.22)' : 'transparent'}`,
-        borderRadius: 8, padding: '6px 12px', transition: 'all 0.15s',
-        cursor: 'text', width: 220,
-      }}
+      <div
         onClick={() => document.getElementById('nav-search')?.focus()}
+        style={{
+          display: 'flex', alignItems: 'center', gap: 8,
+          background: focused ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.08)',
+          border: `1px solid ${focused ? 'rgba(255,255,255,0.22)' : 'transparent'}`,
+          borderRadius: 8, padding: '6px 12px', transition: 'all 0.15s',
+          cursor: 'text', width: 220,
+        }}
       >
         <Search size={14} style={{ color: 'rgba(255,255,255,0.45)', flexShrink: 0 }} />
         <input
@@ -298,6 +318,7 @@ function SearchBar() {
           onChange={e => setVal(e.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
+          onKeyDown={handleKey}
           placeholder="Search calls, agents…"
           style={{
             background: 'none', border: 'none', outline: 'none',
@@ -305,14 +326,40 @@ function SearchBar() {
           }}
         />
         {val && (
-          <button onClick={() => setVal('')} style={{
-            background: 'none', border: 'none', cursor: 'pointer',
-            color: 'rgba(255,255,255,0.4)', display: 'flex', padding: 0,
-          }}>
+          <button
+            onMouseDown={e => { e.preventDefault(); setVal(''); }}
+            style={{
+              background: 'none', border: 'none', cursor: 'pointer',
+              color: 'rgba(255,255,255,0.4)', display: 'flex', padding: 0,
+            }}
+          >
             <X size={12} />
           </button>
         )}
       </div>
+      {/* Hint shown while typing */}
+      {focused && val.length > 0 && (
+        <div style={{
+          position: 'absolute', top: 38, left: 0, right: 0,
+          background: '#fff', borderRadius: 8, border: '1px solid var(--color-border)',
+          boxShadow: '0 6px 20px rgba(32,43,69,0.14)', padding: '8px 12px',
+          zIndex: 300, animation: 'fadeIn 0.12s ease',
+        }}>
+          <div
+            onMouseDown={handleSearch}
+            style={{
+              display: 'flex', alignItems: 'center', gap: 8,
+              padding: '7px 8px', borderRadius: 6, cursor: 'pointer',
+              color: 'var(--color-navy)', fontSize: '0.82rem',
+            }}
+            onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-light-grey)')}
+            onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+          >
+            <Search size={13} style={{ color: 'var(--color-muted)', flexShrink: 0 }} />
+            <span>Search calls for <strong>"{val}"</strong></span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
