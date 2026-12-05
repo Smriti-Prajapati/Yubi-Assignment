@@ -13,22 +13,37 @@ import AuditLogsPage from './pages/AuditLogsPage.jsx';
 import AgentPerformancePage from './pages/AgentPerformancePage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 
-function ProtectedRoute({ children, requiredRole }) {
-  const { user, loading } = useAuth();
+class ErrorBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { error: null, info: null }; }
+  static getDerivedStateFromError(e) { return { error: e }; }
+  componentDidCatch(error, info) { this.setState({ info }); }
+  render() {
+    if (this.state.error) {
+      return (
+        <div style={{ padding: 32, fontFamily: 'monospace', background: '#FDE8E8', minHeight: '100vh' }}>
+          <h2 style={{ color: '#C62828', marginBottom: 16 }}>
+            {this.state.error.constructor.name}: {this.state.error.message}
+          </h2>
+          <pre style={{ fontSize: '0.75rem', color: '#333', whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>
+            {this.state.error.stack}
+          </pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
+function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
   if (loading) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh' }}>
-        <div style={{ width: 36, height: 36, border: '3px solid #EE6047', borderTopColor: 'transparent',
-          borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+        <div style={{ width: 36, height: 36, border: '3px solid #EE6047', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
       </div>
     );
   }
-
   if (!user) return <Navigate to="/login" replace />;
-  if (requiredRole && user.role !== requiredRole && user.role !== 'ADMIN') {
-    return <Navigate to="/" replace />;
-  }
   return children;
 }
 
@@ -55,9 +70,12 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
-    </BrowserRouter>);
+    <ErrorBoundary>
+      <BrowserRouter>
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
+  );
 }

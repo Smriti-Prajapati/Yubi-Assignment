@@ -4,7 +4,7 @@ import api from '../services/api.js';
 import StatusBadge from '../components/StatusBadge.jsx';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
-import { IconCaretDown, IconTimer } from '../components/Icons.jsx';
+import { IconCaretDown, IconTimer, IconArrowLeft, IconX } from '../components/Icons.jsx';
 function MetaItem({ icon: Icon, label, value }) {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
@@ -194,7 +194,7 @@ export default function CallDetailPage() {
     return (
       <div>
         <button onClick={() => navigate('/calls')} style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-coral)', fontWeight: 600, marginBottom: 16, fontSize: '0.875rem' }}>
-          <ArrowLeft size={15} /> Back to Calls
+          <IconArrowLeft size={15} /> Back to Calls
         </button>
         <div style={{ background: '#FDE8E8', color: '#C62828', borderRadius: 8, padding: 20 }}>
           {error || 'Call not found'}
@@ -214,7 +214,7 @@ export default function CallDetailPage() {
           onClick={() => navigate('/calls')}
           style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: '1px solid var(--color-border)', borderRadius: 8, padding: '6px 12px', cursor: 'pointer', color: 'var(--color-navy)', fontSize: '0.875rem', fontWeight: 500 }}
         >
-          <ArrowLeft size={14} /> Back
+          <IconArrowLeft size={14} /> Back
         </button>
         <h1 style={{ fontSize: '1.2rem', fontWeight: 700, flex: 1 }}>
           Call Detail
@@ -238,7 +238,7 @@ export default function CallDetailPage() {
             <MetaItem icon={User}     label="Agent ID"      value={call.agentId} />
             <MetaItem icon={Phone}    label="Customer ID"   value={call.customerId} />
             <MetaItem icon={IconTimer}    label="Duration"      value={call.durationSeconds ? `${Math.floor(call.durationSeconds/60)}m ${call.durationSeconds%60}s` : null} />
-            <MetaItem icon={Calendar} label="Timestamp"     value={call.timestamp ? new Date(call.timestamp).toLocaleString() : null} />
+            <MetaItem icon={IconTimer} label="Timestamp"     value={call.timestamp ? new Date(call.timestamp).toLocaleString() : null} />
           </div>
           {call.channel && (
             <div style={{ marginTop: 12, fontSize: '0.85rem', color: 'var(--color-muted)' }}>

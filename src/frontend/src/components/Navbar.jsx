@@ -2,7 +2,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import api from '../services/api.js';
-import { IconBell, IconCaretDown, IconCaretRight, IconCheckAll, IconInfo, IconSearch, IconSettings, IconShieldWarning, IconSignOut, IconUserCircle, IconWarning } from '../components/Icons.jsx';
+import { IconBell, IconCaretDown, IconCaretRight, IconCheckAll, IconInfo, IconSearch, IconSettings, IconShieldWarning, IconSignOut, IconUserCircle, IconWarning, IconX } from '../components/Icons.jsx';
 const ROUTE_LABELS = {
   '/':           'Dashboard',
   '/calls':      'Call Monitoring',

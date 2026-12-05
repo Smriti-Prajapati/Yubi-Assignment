@@ -2,7 +2,7 @@
 import api from '../services/api.js';
 import { useRole } from '../context/RoleContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { IconCheckCircle, IconCpu, IconDatabase, IconEdit, IconEye, IconEyeOff, IconInfo, IconLock, IconSave, IconShieldWarning, IconUser, IconWarning } from '../components/Icons.jsx';
+import { IconCheckCircle, IconCpu, IconDatabase, IconEdit, IconEye, IconEyeOff, IconInfo, IconLock, IconSave, IconShieldWarning, IconUser, IconWarning, IconX } from '../components/Icons.jsx';
 // â”€â”€ Sub-components â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function SectionCard({ title, icon: Icon, children }) {

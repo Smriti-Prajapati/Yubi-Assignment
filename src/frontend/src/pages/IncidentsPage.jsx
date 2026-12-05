@@ -4,7 +4,7 @@ import SeverityBadge from '../components/SeverityBadge.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useRole } from '../context/RoleContext.jsx';
-import { IconArrowLeft, IconCaretRight, IconHistory, IconTimer } from '../components/Icons.jsx';
+import { IconArrowLeft, IconCaretRight, IconHistory, IconTimer, IconX } from '../components/Icons.jsx';
 const PAGE_SIZE = 15;
 const STATUS_TRANSITIONS = ['OPEN', 'UNDER_REVIEW', 'RESOLVED', 'FALSE_POSITIVE'];
 

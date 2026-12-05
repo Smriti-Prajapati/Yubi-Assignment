@@ -1,5 +1,5 @@
 ﻿import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { IconCheckCircle, IconInfo, IconWarning } from '../components/Icons.jsx';
+import { IconCheckCircle, IconInfo, IconWarning, IconX } from '../components/Icons.jsx';
 const ToastContext = createContext(null);
 
 const ICONS = {

@@ -598,7 +598,7 @@ function ViewerDashboard() {
         borderRadius: 'var(--radius-sm)', padding: '10px 14px',
         fontSize: '0.82rem', color: '#795548',
       }}>
-        <FileWarning size={15} style={{ flexShrink: 0 }} />
+        <IconWarning size={15} style={{ flexShrink: 0 }} />
         You have read-only access. Contact your administrator to make changes.
       </div>
 

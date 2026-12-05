@@ -3,7 +3,7 @@ import api from '../services/api.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useRole } from '../context/RoleContext.jsx';
-import { IconCaretDown, IconCheckCircle, IconPlus } from '../components/Icons.jsx';
+import { IconCaretDown, IconCheckCircle, IconPlus, IconX } from '../components/Icons.jsx';
 const SEVERITY_OPTIONS = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
 const EMPTY_FORM = { code: '', name: '', description: '', severity: 'MEDIUM', ruleType: 'LLM', ruleContent: '', enabled: true };
 

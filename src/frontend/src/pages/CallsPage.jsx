@@ -5,7 +5,7 @@ import StatusBadge from '../components/StatusBadge.jsx';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import LoadingSkeleton from '../components/LoadingSkeleton.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { IconArrowLeft, IconCaretRight, IconFilter, IconSearch, IconSync } from '../components/Icons.jsx';
+import { IconArrowLeft, IconCaretRight, IconFilter, IconSearch, IconSync, IconX } from '../components/Icons.jsx';
 const STATUS_OPTIONS  = ['', 'PENDING', 'QUEUED', 'EVALUATING', 'COMPLETED', 'FAILED'];
 const SEVERITY_OPTIONS = ['', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'];
 const SCENARIOS       = ['MISSELLING', 'PRESSURE_TACTICS', 'UNDISCLOSED_FEES', 'REGULATORY_BREACH', 'INAPPROPRIATE_ADVICE'];
