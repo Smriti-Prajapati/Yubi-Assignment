@@ -81,20 +81,27 @@ export default function LoginPage() {
         }} />
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 380, width: '100%' }}>
-          {/* Logo */}
+          {/* Logo — SVG shield+wave symbol + wordmark */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 48 }}>
-            <div style={{
-              width: 52, height: 52, borderRadius: '50%',
-              background: 'var(--color-coral)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontWeight: 800, fontSize: '1.4rem', color: '#fff',
-              boxShadow: '0 4px 20px rgba(238,96,71,0.4)',
-            }}>
-              E
+            <svg width="48" height="52" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 2 L35 7.5 L35 22 C35 31 27.5 38 20 41 C12.5 38 5 31 5 22 L5 7.5 Z"
+                    fill="#EE6047" fillOpacity="0.22"/>
+              <path d="M20 3.5 L33.5 8.5 L33.5 22 C33.5 30 26.5 36.5 20 39.5 C13.5 36.5 6.5 30 6.5 22 L6.5 8.5 Z"
+                    fill="none" stroke="#EE6047" strokeWidth="1.6"/>
+              <rect x="11.5" y="19" width="2.4" height="6" rx="1.2" fill="rgba(255,255,255,0.7)"/>
+              <rect x="15.3" y="15.5" width="2.4" height="13" rx="1.2" fill="#EE6047"/>
+              <rect x="19"   y="12"  width="2.4" height="20" rx="1.2" fill="#ffffff"/>
+              <rect x="22.7" y="15.5" width="2.4" height="13" rx="1.2" fill="#EE6047"/>
+              <rect x="26.3" y="19"  width="2.4" height="6" rx="1.2" fill="rgba(255,255,255,0.7)"/>
+            </svg>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.6rem', color: '#fff', letterSpacing: '-0.5px', lineHeight: 1 }}>
+                Echo
+              </div>
+              <div style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', marginTop: 3 }}>
+                Voice Safety Platform
+              </div>
             </div>
-            <span style={{ fontWeight: 700, fontSize: '1.6rem', color: '#fff', letterSpacing: '-0.5px' }}>
-              Echo
-            </span>
           </div>
 
           <h1 style={{

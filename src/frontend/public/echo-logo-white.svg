@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none">
+  <g transform="translate(0,4)">
+    <path d="M20 3.5 L33.5 8.5 L33.5 22 C33.5 30 26.5 36.5 20 39.5 C13.5 36.5 6.5 30 6.5 22 L6.5 8.5 Z"
+          fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.6"/>
+    <path d="M20 3.5 L33.5 8.5 L33.5 22 C33.5 30 26.5 36.5 20 39.5 C13.5 36.5 6.5 30 6.5 22 L6.5 8.5 Z"
+          fill="rgba(255,255,255,0.08)"/>
+    <rect x="11.5" y="19" width="2.2" height="6" rx="1.1" fill="rgba(255,255,255,0.7)"/>
+    <rect x="15.3" y="15.5" width="2.2" height="13" rx="1.1" fill="#EE6047"/>
+    <rect x="19"   y="12"   width="2.2" height="20" rx="1.1" fill="#fff"/>
+    <rect x="22.7" y="15.5" width="2.2" height="13" rx="1.1" fill="#EE6047"/>
+    <rect x="26.3" y="19"   width="2.2" height="6" rx="1.1" fill="rgba(255,255,255,0.7)"/>
+  </g>
+  <text x="44" y="32" font-family="Inter, -apple-system, sans-serif"
+        font-size="22" font-weight="700" letter-spacing="-0.5" fill="#ffffff">Echo</text>
+</svg>

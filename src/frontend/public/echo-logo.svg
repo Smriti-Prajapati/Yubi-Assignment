@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none">
+  <!-- Symbol: shield with soundwave -->
+  <g transform="translate(0,4)">
+    <!-- Shield shape -->
+    <path d="M20 2 L34 7 L34 20 C34 28 27 35 20 38 C13 35 6 28 6 20 L6 7 Z"
+          fill="#EE6047" opacity="0.15"/>
+    <path d="M20 4 L32 8.5 L32 20 C32 27 26 33.5 20 36 C14 33.5 8 27 8 20 L8 8.5 Z"
+          fill="none" stroke="#EE6047" stroke-width="1.5"/>
+    <!-- Soundwave bars inside shield -->
+    <rect x="12" y="17" width="2" height="6" rx="1" fill="#EE6047"/>
+    <rect x="15.5" y="14" width="2" height="12" rx="1" fill="#EE6047"/>
+    <rect x="19" y="11" width="2" height="18" rx="1" fill="#202B45"/>
+    <rect x="22.5" y="14" width="2" height="12" rx="1" fill="#EE6047"/>
+    <rect x="26" y="17" width="2" height="6" rx="1" fill="#EE6047"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="44" y="32" font-family="Inter, -apple-system, sans-serif"
+        font-size="22" font-weight="700" letter-spacing="-0.5"
+        fill="#202B45">Echo</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 44" fill="none">
+  <!-- Shield -->
+  <path d="M20 2 L35 7.5 L35 22 C35 31 27.5 38 20 41 C12.5 38 5 31 5 22 L5 7.5 Z"
+        fill="#EE6047" opacity="0.12"/>
+  <path d="M20 3.5 L33.5 8.5 L33.5 22 C33.5 30 26.5 36.5 20 39.5 C13.5 36.5 6.5 30 6.5 22 L6.5 8.5 Z"
+        fill="none" stroke="#EE6047" stroke-width="1.6"/>
+  <!-- Soundwave -->
+  <rect x="11.5" y="19" width="2.2" height="6" rx="1.1" fill="#EE6047"/>
+  <rect x="15.3" y="15.5" width="2.2" height="13" rx="1.1" fill="#EE6047"/>
+  <rect x="19"   y="12"   width="2.2" height="20" rx="1.1" fill="#202B45"/>
+  <rect x="22.7" y="15.5" width="2.2" height="13" rx="1.1" fill="#EE6047"/>
+  <rect x="26.3" y="19"   width="2.2" height="6" rx="1.1" fill="#EE6047"/>
+</svg>
