@@ -2,7 +2,10 @@
 import api from '../services/api.js';
 import { useRole } from '../context/RoleContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { IconLock, IconEye, IconX, IconSave, IconUser, IconEdit, IconEyeOff, IconWarning } from '../components/Icons.jsx';
+import {
+  IconLock, IconEye, IconX, IconSave, IconUser, IconEdit, IconEyeOff,
+  IconWarning, IconCpu, IconCheckCircle, IconShieldWarning, IconInfo,
+} from '../components/Icons.jsx';
 // â”€â”€ Sub-components â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function SectionCard({ title, icon: Icon, children }) {
@@ -75,6 +78,185 @@ function StatusPill({ active, labelOn = 'Enabled', labelOff = 'Disabled' }) {
     }}>
       {active ? labelOn : labelOff}
     </span>
+  );
+}
+
+
+// -- Evaluation Configuration Section ------------------------------------------
+
+function ToggleRow({ label, description, enabled, onToggle, saving, isAdmin }) {
+  return (
+    <div style={{
+      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+      padding: '14px 0', borderBottom: '1px solid var(--color-border)',
+    }}>
+      <div style={{ flex: 1, paddingRight: 16 }}>
+        <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)', marginBottom: 3 }}>
+          {label}
+        </div>
+        <div style={{ fontSize: '0.78rem', color: 'var(--color-muted)', lineHeight: 1.5 }}>
+          {description}
+        </div>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+        <span style={{
+          display: 'inline-flex', alignItems: 'center', gap: 5,
+          padding: '3px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700,
+          letterSpacing: '0.3px', textTransform: 'uppercase',
+          background: enabled ? '#E8F2E5' : 'var(--color-light-grey)',
+          color: enabled ? '#2E7D32' : 'var(--color-muted)',
+          transition: 'all 0.2s ease',
+        }}>
+          <span style={{ width: 6, height: 6, borderRadius: '50%', background: enabled ? '#2E7D32' : 'var(--color-muted)' }} />
+          {enabled ? 'Enabled' : 'Disabled'}
+        </span>
+        {isAdmin && (
+          <button onClick={onToggle} disabled={saving} style={{
+            padding: '6px 14px',
+            background: enabled ? '#FDE8E8' : '#E8F2E5',
+            color: enabled ? '#C62828' : '#2E7D32',
+            border: `1px solid ${enabled ? '#EF9A9A' : '#A5D6A7'}`,
+            borderRadius: 8, fontWeight: 600, fontSize: '0.78rem',
+            cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.15s ease',
+            opacity: saving ? 0.6 : 1, minWidth: 72,
+          }}>
+            {saving ? 'Saving...' : enabled ? 'Disable' : 'Enable'}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function MinScoreRow({ value, onSave, saving }) {
+  const [editing, setEditing] = React.useState(false);
+  const [inputVal, setInputVal] = React.useState(String(value));
+  React.useEffect(() => { setInputVal(String(value)); }, [value]);
+  const handleSave = () => {
+    const n = parseInt(inputVal, 10);
+    if (isNaN(n) || n < 0 || n > 100) return;
+    onSave(n); setEditing(false);
+  };
+  return (
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', borderBottom: '1px solid var(--color-border)' }}>
+      <div>
+        <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)', marginBottom: 3 }}>Minimum Score to Auto-create Incident</div>
+        <div style={{ fontSize: '0.78rem', color: 'var(--color-muted)' }}>Risk score (0-100) that triggers automatic incident creation.</div>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+        {editing ? (
+          <>
+            <input type="number" min="0" max="100" value={inputVal} onChange={e => setInputVal(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter') handleSave(); if (e.key === 'Escape') setEditing(false); }}
+              autoFocus style={{ width: 64, padding: '5px 8px', textAlign: 'center', border: '1px solid var(--color-coral)', borderRadius: 6, fontSize: '0.9rem', fontWeight: 700, outline: 'none' }} />
+            <button onClick={handleSave} disabled={saving} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2E7D32' }}><IconSave size={16} /></button>
+            <button onClick={() => setEditing(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)' }}><IconX size={16} /></button>
+          </>
+        ) : (
+          <>
+            <span style={{ padding: '4px 14px', borderRadius: 20, fontSize: '0.9rem', fontWeight: 800, background: 'var(--color-light-grey)', color: 'var(--color-navy)' }}>{value}</span>
+            <button onClick={() => setEditing(true)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)' }} title="Edit"><IconEdit size={15} /></button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function EvalConfigSection({ config, configLoading, isAdmin, onUpdate }) {
+  const [saving, setSaving] = React.useState(null);
+  const [saveError, setSaveError] = React.useState('');
+  const [saveSuccess, setSaveSuccess] = React.useState('');
+
+  const toggle = async (key, currentValue) => {
+    setSaving(key);
+    setSaveError('');
+    try {
+      const res = await api.patch('/api/settings/config', { [key]: !currentValue });
+      onUpdate(res.data);
+      setSaveSuccess('Configuration updated');
+      setTimeout(() => setSaveSuccess(''), 2500);
+    } catch (err) {
+      setSaveError(err?.response?.data?.message || 'Failed to update');
+    } finally {
+      setSaving(null);
+    }
+  };
+
+  const saveMinScore = async (val) => {
+    setSaving('score');
+    try {
+      const payload = { 'risk.incident.auto-create-min-score': val };
+      const res = await api.patch('/api/settings/config', payload);
+      onUpdate(res.data);
+      setSaveSuccess('Threshold updated');
+      setTimeout(() => setSaveSuccess(''), 2500);
+    } catch {
+      setSaveError('Failed to save threshold');
+    } finally {
+      setSaving(null);
+    }
+  };
+
+  return (
+    <SectionCard title="Evaluation Configuration" icon={IconCpu}>
+      {!isAdmin && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#FFF8E1', border: '1px solid #FFE082', borderRadius: 8, padding: '8px 12px', marginBottom: 12, fontSize: '0.78rem', color: '#795548' }}>
+          <IconLock size={14} /> Read-only — only Admins can change evaluation settings.
+        </div>
+      )}
+      {configLoading ? (
+        <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>Loading…</div>
+      ) : config ? (
+        <>
+          <ToggleRow
+            label="Deterministic Rule Engine"
+            description="Keyword absence, keyword presence and pattern matching. The core compliance evaluation layer — always recommended."
+            enabled={config.evaluation?.deterministicEnabled}
+            onToggle={() => toggle('evaluation.deterministic.enabled', config.evaluation?.deterministicEnabled)}
+            saving={saving === 'evaluation.deterministic.enabled'}
+            isAdmin={isAdmin}
+          />
+          <ToggleRow
+            label="LLM Contextual Evaluation"
+            description={config.evaluation?.llmEnabled
+              ? 'Active — supplements deterministic rules with contextual AI analysis. Model: ' + (config.evaluation.llmModel || 'configured')
+              : 'Disabled — requires LLM_API_KEY environment variable to activate.'}
+            enabled={config.evaluation?.llmEnabled}
+            onToggle={() => toggle('evaluation.llm.enabled', config.evaluation?.llmEnabled)}
+            saving={saving === 'evaluation.llm.enabled'}
+            isAdmin={isAdmin}
+          />
+          <ToggleRow
+            label="Auto-create Incident on Critical Violation"
+            description="Always create an incident when a CRITICAL severity violation is detected, regardless of the numeric risk score."
+            enabled={config.riskScoring?.autoCreateOnCritical}
+            onToggle={() => toggle('risk.incident.auto-create-on-critical', config.riskScoring?.autoCreateOnCritical)}
+            saving={saving === 'risk.incident.auto-create-on-critical'}
+            isAdmin={isAdmin}
+          />
+          {isAdmin && (
+            <MinScoreRow
+              value={config.riskScoring?.autoCreateMinScore ?? 20}
+              onSave={saveMinScore}
+              saving={saving === 'score'}
+            />
+          )}
+          {saveError && (
+            <div style={{ color: '#C62828', fontSize: '0.78rem', marginTop: 10, display: 'flex', gap: 6, alignItems: 'center' }}>
+              <IconWarning size={14} /> {saveError}
+            </div>
+          )}
+          {saveSuccess && (
+            <div style={{ color: '#2E7D32', fontSize: '0.78rem', marginTop: 10, display: 'flex', gap: 6, alignItems: 'center' }}>
+              <IconCheckCircle size={14} /> {saveSuccess}
+            </div>
+          )}
+        </>
+      ) : (
+        <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>Configuration unavailable</div>
+      )}
+    </SectionCard>
   );
 }
 
@@ -394,53 +576,11 @@ export default function SettingsPage() {
         )}
       </SectionCard>
 
-      {/* Evaluation Config â€” admin + reviewer */}
+            {/* Evaluation Config -- admin can edit, reviewer reads, viewer hidden */}
       {!isViewer && (
-        <SectionCard title="Evaluation Configuration" icon={Cpu}>
-          {configLoading ? (
-            <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>Loadingâ€¦</div>
-          ) : config ? (
-            <>
-              <div style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '10px 0', borderBottom: '1px solid var(--color-border)',
-              }}>
-                <div>
-                  <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)', marginBottom: 2 }}>
-                    Deterministic Rule Engine
-                  </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--color-muted)' }}>
-                    Keyword absence, keyword presence, pattern matching
-                  </div>
-                </div>
-                <StatusPill active={config.evaluation?.deterministicEnabled} />
-              </div>
-              <div style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '10px 0', borderBottom: '1px solid var(--color-border)',
-              }}>
-                <div>
-                  <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)', marginBottom: 2 }}>
-                    LLM Contextual Evaluation
-                  </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--color-muted)' }}>
-                    {config.evaluation?.llmEnabled
-                      ? `Model: ${config.evaluation.llmModel}`
-                      : 'Not configured â€” set LLM_ENABLED=true and LLM_API_KEY in environment'}
-                  </div>
-                </div>
-                <StatusPill active={config.evaluation?.llmEnabled} labelOn="Enabled" labelOff="Disabled" />
-              </div>
-            </>
-          ) : (
-            <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>
-              Configuration unavailable
-            </div>
-          )}
-        </SectionCard>
+        <EvalConfigSection config={config} configLoading={configLoading} isAdmin={isAdmin} onUpdate={setConfig} />
       )}
-
-      {/* Risk Thresholds */}
+{/* Risk Thresholds */}
       <SectionCard title="Risk Scoring" icon={Shield}>
         <p style={{ fontSize: '0.82rem', color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.6 }}>
           Violation severity weights and risk classification thresholds used by the evaluation pipeline.
