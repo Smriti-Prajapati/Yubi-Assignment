@@ -60,47 +60,6 @@ React Frontend ──► Spring Boot API
                    Audit Logger ──► PostgreSQL
 ```
 
-## Repository Structure
-
-```
-echo/
-├── README.md
-├── SUBMISSION.md
-├── Dockerfile
-├── docker-compose.yml
-├── pom.xml
-├── Makefile
-├── .env.example
-├── src/
-│   ├── main/java/com/echo/      # Backend source
-│   │   ├── controller/
-│   │   ├── service/
-│   │   ├── evaluation/          # Rule engine
-│   │   ├── scoring/
-│   │   ├── messaging/           # RabbitMQ
-│   │   ├── incident/
-│   │   ├── audit/
-│   │   └── simulation/
-│   ├── main/resources/
-│   │   └── db/migration/        # Flyway V1–V7
-│   └── frontend/src/            # React frontend
-│       ├── pages/               # 10 pages
-│       ├── components/
-│       └── layouts/
-├── tests/
-│   ├── unit/
-│   ├── integration/
-│   ├── invariant/
-│   ├── load/                    # k6 load test
-│   └── sample-data/
-└── docs/
-    ├── architecture.md
-    ├── api.md
-    ├── testing.md
-    ├── deployment.md
-    ├── benchmarks.md
-    └── interview-preparation.md
-```
 
 ## Prerequisites
 
@@ -185,23 +144,3 @@ k6 run --env BASE_URL=http://localhost:8080 tests/load/load-test.js
 
 Tests 3 scenarios: average rate (2 RPS), 10x peak (12 RPS), 20x peak (24 RPS).
 
-## Deployment
-
-See `docs/deployment.md` for cloud deployment instructions (Render + Vercel + Neon + Upstash + CloudAMQP).
-
-## Known Limitations
-
-1. The in-process policy cache doesn't share state across multiple backend instances — use Redis-backed cache for multi-instance deployments
-2. The `policyBundleVersion` is a sum of individual policy versions, not a true atomic epoch
-3. Analytics aggregation queries will slow at millions of rows — add materialized views for production scale
-4. No rate limiting on ingestion API
-5. LLM evaluation adds latency that affects throughput at high volume
-6. Docker is required for one-command execution (not available on this development machine — tested individually)
-
-## AI Assistance Disclosure
-
-This project was built with AI coding assistance (Kiro). All generated code was reviewed, tested, and corrected where needed. See the AI Assistance Audit Log in SUBMISSION.md.
-
-## Project Disclaimer
-
-Echo is an independent academic engineering project created for the Yubi Engineering Campus Challenge. It is not an official Yubi product, does not integrate with Yubi's internal systems, and does not use real customer data. All transcripts used in testing and demonstration are synthetic. The compliance policies are illustrative examples; they must be reviewed and validated by qualified compliance professionals before use in any real financial services context.
