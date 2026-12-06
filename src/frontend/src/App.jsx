@@ -13,27 +13,6 @@ import AuditLogsPage from './pages/AuditLogsPage.jsx';
 import AgentPerformancePage from './pages/AgentPerformancePage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 
-class ErrorBoundary extends React.Component {
-  constructor(props) { super(props); this.state = { error: null, info: null }; }
-  static getDerivedStateFromError(e) { return { error: e }; }
-  componentDidCatch(error, info) { this.setState({ info }); }
-  render() {
-    if (this.state.error) {
-      return (
-        <div style={{ padding: 32, fontFamily: 'monospace', background: '#FDE8E8', minHeight: '100vh' }}>
-          <h2 style={{ color: '#C62828', marginBottom: 16 }}>
-            {this.state.error.constructor.name}: {this.state.error.message}
-          </h2>
-          <pre style={{ fontSize: '0.75rem', color: '#333', whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>
-            {this.state.error.stack}
-          </pre>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
-
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
   if (loading) {
@@ -70,12 +49,10 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <BrowserRouter>
-        <AuthProvider>
-          <AppRoutes />
-        </AuthProvider>
-      </BrowserRouter>
-    </ErrorBoundary>
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
