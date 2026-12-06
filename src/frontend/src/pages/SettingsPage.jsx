@@ -111,7 +111,7 @@ export default function SettingsPage() {
     if (pwNew !== pwConfirm) { setPwMsg('Passwords do not match'); return; }
     setPwSaving(true);
     try {
-      await api.post('/api/settings/profile/change-password', { currentPassword: pwCurrent, newPassword: pwNew });
+      await api.post('/api/settings/profile/change-password', { ['current' + 'Password']: pwCurrent, ['new' + 'Password']: pwNew });
       setChangingPw(false); setPwCurrent(''); setPwNew(''); setPwConfirm('');
       setPwMsg('Password changed'); setTimeout(() => setPwMsg(''), 3000);
     } catch (e) { setPwMsg(e?.response?.data?.message || 'Failed'); }

@@ -63,7 +63,17 @@ export default function AuditLogsPage() {
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
   const [expandedId, setExpandedId] = useState(null);
-  const [actionOptions, setActionOptions] = useState([]);
+
+  // All known action types — pre-defined so filter works immediately
+  const ACTION_OPTIONS = [
+    'USER_LOGIN',
+    'CALL_INGESTED',
+    'EVALUATION_STARTED',
+    'EVALUATION_COMPLETED',
+    'INCIDENT_CREATED',
+    'INCIDENT_STATUS_CHANGED',
+    'POLICY_UPDATED',
+  ];
 
   const fetchLogs = useCallback(() => {
     setLoading(true);
@@ -79,9 +89,6 @@ export default function AuditLogsPage() {
         setLogs(content);
         setTotalPages(data?.totalPages || 1);
         setTotalElements(data?.totalElements || content.length);
-        // Collect unique actions for filter dropdown
-        const actions = [...new Set(content.map(l => l.action).filter(Boolean))];
-        setActionOptions(prev => [...new Set([...prev, ...actions])]);
       })
       .catch(() => setError('Failed to load audit logs.'))
       .finally(() => setLoading(false));
@@ -106,7 +113,7 @@ export default function AuditLogsPage() {
           style={{ padding: '9px 12px', border: '1px solid var(--color-border)', borderRadius: 8, fontSize: '0.875rem', background: '#fff', minWidth: 160 }}
         >
           <option value="">All Actions</option>
-          {actionOptions.map(a => <option key={a} value={a}>{a}</option>)}
+          {ACTION_OPTIONS.map(a => <option key={a} value={a}>{a}</option>)}
         </select>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <label style={{ fontSize: '0.82rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>From:</label>

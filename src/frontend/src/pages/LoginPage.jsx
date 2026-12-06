@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { IconBell, IconChartLine, IconEye, IconEyeOff, IconShieldCheck } from '../components/Icons.jsx';
@@ -329,7 +329,7 @@ export default function LoginPage() {
                     </div>
                   </div>
                   <span style={{ fontSize: '0.72rem', color: cred.color, fontWeight: 600 }}>
-                    Use â'
+                    Use this
                   </span>
                 </button>
               ))}
