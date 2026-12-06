@@ -71,3 +71,14 @@ The 100,000-calls-per-day figure is the challenge's target workload, not a demon
 RabbitMQ was chosen to prevent evaluation work from blocking ingestion. Deterministic checks offer predictable execution; optional LLM analysis adds contextual coverage but increases latency and operating cost.
 
 At 10× workload, database writes and analytics aggregation queries are likely bottlenecks. Proposed improvements are indexed or materialized analytics views, shared Redis-backed policy caching, database connection tuning and additional queue consumers. LLM evaluation can be limited to ambiguous or high-risk conversations.
+
+
+## 8. AI Assistance Audit Log
+
+**AI Development Tools:** AI-powered coding assistants and LLM-based tools were used for code suggestions, debugging, test-case generation and reviewing implementation logic.
+
+**Issue Identified and Corrected:**
+
+During risk-scoring test development, an AI-generated test incorrectly expected a score of 12 to be classified as MEDIUM. On checking the configured thresholds, I identified that scores from 0–19 are classified as LOW. I corrected the test assertion to expect `RiskLevel.LOW` and reran the tests.
+
+An initial evaluation pipeline also failed to preserve policy versions throughout evaluation. I identified this during invariant verification and corrected it by capturing active policy versions at evaluation start and passing the snapshot through the pipeline.
