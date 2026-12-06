@@ -75,10 +75,12 @@ At 10× workload, database writes and analytics aggregation queries are likely b
 
 ## 8. AI Assistance Audit Log
 
-**AI Development Tools:** AI-powered coding assistants and LLM-based tools were used for code suggestions, debugging, test-case generation and reviewing implementation logic.
+## 8. AI Assistance Audit Log
+
+**AI Development Tools:** ChatGPT and Kiro were used for code suggestions, debugging, test-case generation and reviewing implementation logic.
 
 **Issue Identified and Corrected:**
 
-During risk-scoring test development, an AI-generated test incorrectly expected a score of 12 to be classified as MEDIUM. On checking the configured thresholds, I identified that scores from 0–19 are classified as LOW. I corrected the test assertion to expect `RiskLevel.LOW` and reran the tests.
+During risk-scoring test development, an AI-generated test incorrectly expected a score of 12 to be classified as MEDIUM. After checking the configured thresholds, I identified that scores from 0–19 are classified as LOW. I corrected the test assertion to expect `RiskLevel.LOW` and reran the tests.
 
-An initial evaluation pipeline also failed to preserve policy versions throughout evaluation. I identified this during invariant verification and corrected it by capturing active policy versions at evaluation start and passing the snapshot through the pipeline.
+An initial evaluation pipeline also failed to preserve policy versions throughout evaluation. I identified this during invariant verification and fixed it by capturing active policy versions at evaluation start and passing the snapshot through the pipeline.
