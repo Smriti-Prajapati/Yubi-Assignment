@@ -43,7 +43,7 @@ function RolePill({ role }) {
   );
 }
 
-/* â”€â”€ Notification Panel â”€â”€ */
+/* -- Notification Panel -- */
 function NotifPanel({ incidents, onClose, onMarkAll }) {
   const panelRef = useRef(null);
 
@@ -153,7 +153,7 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
                   }}>
                     {inc.severity}
                   </span>
-                  <span>Â·</span>
+                  <span>Â.</span>
                   <span>{timeAgo(inc.createdAt)}</span>
                 </div>
               </div>
@@ -177,7 +177,7 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
             fontSize: '0.78rem', color: 'var(--color-coral)', fontWeight: 600,
             textDecoration: 'none',
           }}>
-            View all incidents â†’
+            View all incidents â'
           </a>
         </div>
       )}
@@ -185,7 +185,7 @@ function NotifPanel({ incidents, onClose, onMarkAll }) {
   );
 }
 
-/* â”€â”€ Profile Dropdown â”€â”€ */
+/* -- Profile Dropdown -- */
 function ProfileDropdown({ user, onLogout, onClose }) {
   const ref = useRef(null);
   const navigate = useNavigate();
@@ -270,7 +270,7 @@ function ProfileDropdown({ user, onLogout, onClose }) {
   );
 }
 
-/* â”€â”€ Search Bar â”€â”€ */
+/* -- Search Bar -- */
 function SearchBar() {
   const [focused, setFocused] = useState(false);
   const [val, setVal] = useState('');
@@ -359,7 +359,7 @@ function SearchBar() {
   );
 }
 
-/* â”€â”€ Main Navbar â”€â”€ */
+/* -- Main Navbar -- */
 export default function Navbar() {
   const { user, IconSignOut } = useAuth();
   const location = useLocation();

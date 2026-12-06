@@ -1,4 +1,4 @@
-import { useAuth } from './AuthContext.jsx';
+﻿import { useAuth } from './AuthContext.jsx';
 
 export function useRole() {
   const { user } = useAuth();

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 const CONFIG = {
   CRITICAL: { label: 'Critical', dotColor: '#C62828', badgeClass: 'badge-critical' },
@@ -9,7 +9,7 @@ const CONFIG = {
 
 export default function SeverityBadge({ severity }) {
   const key = (severity || '').toUpperCase();
-  const cfg = CONFIG[key] || { label: severity || '—', dotColor: '#737986', badgeClass: '' };
+  const cfg = CONFIG[key] || { label: severity || '-', dotColor: '#737986', badgeClass: '' };
 
   return (
     <span className={`badge ${cfg.badgeClass}`}>

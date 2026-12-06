@@ -31,7 +31,7 @@ export default function StatCard({ title, value, subtitle, icon: Icon, color, tr
   const counted = useCountUp(isNaN(displayRaw) ? 0 : displayRaw, 900);
 
   const displayValue = isNaN(displayRaw)
-    ? (value ?? '—')
+    ? (value ?? '-')
     : (String(value).includes('%') ? `${counted}%` : counted);
 
   const trendColor =

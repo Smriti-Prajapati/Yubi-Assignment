@@ -66,10 +66,10 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
           {/* Details */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
             {[
-              ['Call ID', incident.callId ? String(incident.callId).slice(-10) : 'â€”'],
-              ['Assigned To', incident.assignedTo || 'â€”'],
-              ['Created', incident.createdAt ? new Date(incident.createdAt).toLocaleString() : 'â€”'],
-              ['Updated', incident.updatedAt ? new Date(incident.updatedAt).toLocaleString() : 'â€”'],
+              ['Call ID', incident.callId ? String(incident.callId).slice(-10) : '--'],
+              ['Assigned To', incident.assignedTo || '--'],
+              ['Created', incident.createdAt ? new Date(incident.createdAt).toLocaleString() : '--'],
+              ['Updated', incident.updatedAt ? new Date(incident.updatedAt).toLocaleString() : '--'],
             ].map(([label, value]) => (
               <div key={label}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 4 }}>{label}</div>
@@ -157,12 +157,12 @@ function IncidentDetailModal({ incident, onClose, onStatusUpdate, canUpdate }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 2 }}>
                       <IconTimer size={12} style={{ color: 'var(--color-muted)' }} />
                       <span style={{ fontSize: '0.75rem', color: 'var(--color-muted)' }}>
-                        {h.changedAt ? new Date(h.changedAt).toLocaleString() : 'â€”'}
+                        {h.changedAt ? new Date(h.changedAt).toLocaleString() : '--'}
                       </span>
                     </div>
                     <div style={{ fontSize: '0.82rem', color: 'var(--color-navy)' }}>
                       {h.previousStatus && (
-                        <span style={{ color: 'var(--color-muted)' }}>{h.previousStatus} â†’ </span>
+                        <span style={{ color: 'var(--color-muted)' }}>{h.previousStatus} ' </span>
                       )}
                       <strong>{h.newStatus || h.action}</strong>
                       {h.changedBy && <span style={{ color: 'var(--color-muted)', marginLeft: 6 }}>by {h.changedBy}</span>}
@@ -231,7 +231,7 @@ export default function IncidentsPage() {
           borderRadius: 8, padding: '10px 14px',
           fontSize: '0.82rem', color: '#795548',
         }}>
-          Read-only â€” you can view incidents but cannot update status or add notes.
+          Read-only -- you can view incidents but cannot update status or add notes.
         </div>
       )}
 
@@ -263,7 +263,7 @@ export default function IncidentsPage() {
           <div style={{ padding: 16 }}><LoadingSkeleton rows={8} cols={6} /></div>
         ) : incidents.length === 0 ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--color-muted)', fontSize: '0.875rem' }}>
-            {tab === 'open' ? 'No open incidents â€” nice!' : 'No incidents found'}
+            {tab === 'open' ? 'No open incidents -- nice!' : 'No incidents found'}
           </div>
         ) : (
           <div style={{ overflowX: 'auto' }}>
@@ -299,13 +299,13 @@ export default function IncidentsPage() {
                     <td style={{ padding: '12px 16px' }}><SeverityBadge severity={inc.severity} /></td>
                     <td style={{ padding: '12px 16px' }}><StatusBadge status={inc.status} /></td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', fontFamily: 'monospace', color: 'var(--color-coral)' }}>
-                      {inc.callId ? String(inc.callId).slice(-10) : 'â€”'}
+                      {inc.callId ? String(inc.callId).slice(-10) : '--'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)' }}>
-                      {inc.assignedTo || 'â€”'}
+                      {inc.assignedTo || '--'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
-                      {inc.createdAt ? new Date(inc.createdAt).toLocaleDateString() : 'â€”'}
+                      {inc.createdAt ? new Date(inc.createdAt).toLocaleDateString() : '--'}
                     </td>
                     <td style={{ padding: '12px 16px' }}>
                       <button

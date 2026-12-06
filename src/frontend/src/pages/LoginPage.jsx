@@ -98,7 +98,7 @@ export default function LoginPage() {
         }} />
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 380, width: '100%' }}>
-          {/* Logo â€” SVG shield+wave symbol + wordmark */}
+          {/* Logo -- SVG shield+wave symbol + wordmark */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 48 }}>
             <svg width="48" height="52" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M20 2 L35 7.5 L35 22 C35 31 27.5 38 20 41 C12.5 38 5 31 5 22 L5 7.5 Z"
@@ -212,7 +212,7 @@ export default function LoginPage() {
                   type={showPw ? 'text' : 'password'}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="********"
                   autoComplete="current-password"
                   style={{
                     width: '100%',
@@ -329,7 +329,7 @@ export default function LoginPage() {
                     </div>
                   </div>
                   <span style={{ fontSize: '0.72rem', color: cred.color, fontWeight: 600 }}>
-                    Use â†’
+                    Use â'
                   </span>
                 </button>
               ))}

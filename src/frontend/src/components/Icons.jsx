@@ -1,5 +1,5 @@
-/**
- * Echo Icon System — single source of truth for all icons.
+﻿/***
+ * Echo Icon System - single source of truth for all icons.
  *
  * Library : @phosphor-icons/react (regular weight throughout)
  * Duotone : used only for KPI card icons for visual depth

@@ -29,18 +29,18 @@ function ExpandableRow({ violation, isExpanded, onToggle }) {
         <td style={{ padding: '12px 16px', fontSize: '0.82rem', color: 'var(--color-muted)', maxWidth: 220 }}>
           {(() => {
             const text = violation.evidenceText || violation.evidence || '';
-            if (!text) return <span>â€”</span>;
+            if (!text) return <span>--</span>;
             const truncated = text.length > 120 ? text.slice(0, 120) + '...' : text;
             return <code style={{ fontFamily: 'inherit', fontStyle: 'italic', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{truncated}</code>;
           })()}
         </td>
         <td style={{ padding: '12px 16px', fontSize: '0.8rem', fontFamily: 'monospace', color: 'var(--color-coral)' }}>
-          {violation.callId ? String(violation.callId).slice(-10) : 'â€”'}
+          {violation.callId ? String(violation.callId).slice(-10) : '--'}
         </td>
         <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
           {violation.detectedAt || violation.createdAt
             ? new Date(violation.detectedAt || violation.createdAt).toLocaleString()
-            : 'â€”'}
+            : '--'}
         </td>
         <td style={{ padding: '12px 16px', textAlign: 'center' }}>
           {isExpanded

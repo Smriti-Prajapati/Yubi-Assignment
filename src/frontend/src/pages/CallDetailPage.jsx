@@ -21,7 +21,7 @@ function MetaItem({ icon: Icon, label, value }) {
           {label}
         </div>
         <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-navy)' }}>
-          {value || 'â€”'}
+          {value || '--'}
         </div>
       </div>
     </div>

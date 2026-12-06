@@ -13,7 +13,7 @@ const PAGE_SIZE = 15;
 
 function RiskScore({ score }) {
   const n = Number(score);
-  if (isNaN(n)) return <span style={{ color: 'var(--color-muted)' }}>â€”</span>;
+  if (isNaN(n)) return <span style={{ color: 'var(--color-muted)' }}>--</span>;
   const color = n > 50 ? '#C62828' : n > 20 ? '#E65100' : '#2E7D32';
   return (
     <span style={{ fontWeight: 700, color, fontSize: '0.9rem' }}>
@@ -65,7 +65,7 @@ function SimulateModal({ onClose, onSubmit }) {
         {result ? (
           <div>
             <div style={{ background: 'var(--color-soft-green)', color: '#2E7D32', borderRadius: 8, padding: 14, marginBottom: 16, fontSize: '0.875rem' }}>
-              Call simulated successfully! ID: <strong>{result.id || result.callId || 'â€”'}</strong>
+              Call simulated successfully! ID: <strong>{result.id || result.callId || '--'}</strong>
             </div>
             <button
               onClick={onClose}
@@ -270,15 +270,15 @@ export default function CallsPage() {
                       {String(call.externalCallId || call.id || '').slice(-10)}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.875rem', fontWeight: 500 }}>
-                      {call.agentId || 'â€”'}
+                      {call.agentId || '--'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
                       {call.timestamp || call.createdAt
                         ? new Date(call.timestamp || call.createdAt).toLocaleString()
-                        : 'â€”'}
+                        : '--'}
                     </td>
                     <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)' }}>
-                      {call.durationSeconds ? `${Math.floor(call.durationSeconds / 60)}m ${call.durationSeconds % 60}s` : 'â€”'}
+                      {call.durationSeconds ? `${Math.floor(call.durationSeconds / 60)}m ${call.durationSeconds % 60}s` : '--'}
                     </td>
                     <td style={{ padding: '12px 16px' }}>
                       <StatusBadge status={call.status} />
@@ -294,7 +294,7 @@ export default function CallsPage() {
                         ? <SeverityBadge severity={call.maxSeverity} />
                         : (call.violationCount === 0 || call.violations?.length === 0)
                           ? <SeverityBadge severity="CLEAN" />
-                          : <span style={{ color: 'var(--color-muted)', fontSize: '0.8rem' }}>â€”</span>}
+                          : <span style={{ color: 'var(--color-muted)', fontSize: '0.8rem' }}>--</span>}
                     </td>
                   </tr>
                 ))}

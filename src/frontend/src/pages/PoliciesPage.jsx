@@ -132,8 +132,8 @@ function VersionsRow({ policyId }) {
               {versions.map((v, i) => (
                 <div key={v.id || i} style={{ display: 'flex', gap: 16, fontSize: '0.82rem', alignItems: 'center', padding: '6px 12px', background: '#fff', borderRadius: 6, border: '1px solid var(--color-border)' }}>
                   <span style={{ fontWeight: 700, color: 'var(--color-coral)' }}>v{v.version || v.versionNumber || i + 1}</span>
-                  <span style={{ color: 'var(--color-muted)' }}>{v.createdAt ? new Date(v.createdAt).toLocaleDateString() : 'â€”'}</span>
-                  <span style={{ color: 'var(--color-navy)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v.ruleContent || v.description || 'â€”'}</span>
+                  <span style={{ color: 'var(--color-muted)' }}>{v.createdAt ? new Date(v.createdAt).toLocaleDateString() : '--'}</span>
+                  <span style={{ color: 'var(--color-navy)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v.ruleContent || v.description || '--'}</span>
                 </div>
               ))}
             </div>
@@ -214,7 +214,7 @@ export default function PoliciesPage() {
           borderRadius: 8, padding: '10px 14px',
           fontSize: '0.82rem', color: '#795548',
         }}>
-          Read-only view â€” contact Admin to modify policies
+          Read-only view -- contact Admin to modify policies
         </div>
       )}
 
@@ -267,7 +267,7 @@ export default function PoliciesPage() {
                               if (cfg?.type && labels[cfg.type]) return labels[cfg.type];
                             } catch {}
                           }
-                          return policy.ruleType || 'â€”';
+                          return policy.ruleType || '--';
                         })()}
                       </td>
                       <td style={{ padding: '12px 16px' }}>

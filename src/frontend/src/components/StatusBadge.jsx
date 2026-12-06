@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 const CONFIG = {
   // Incident statuses
@@ -16,7 +16,7 @@ const CONFIG = {
 
 export default function StatusBadge({ status }) {
   const key = (status || '').toUpperCase();
-  const cfg = CONFIG[key] || { label: status || '—', bg: '#F2F3F5', color: '#737986' };
+  const cfg = CONFIG[key] || { label: status || '-', bg: '#F2F3F5', color: '#737986' };
 
   return (
     <span

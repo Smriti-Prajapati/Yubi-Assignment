@@ -3,7 +3,7 @@ import api from '../services/api.js';
 import { useRole } from '../context/RoleContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { IconCheckCircle, IconCpu, IconDatabase, IconEdit, IconEye, IconEyeOff, IconInfo, IconLock, IconSave, IconShieldWarning, IconUser, IconWarning, IconX } from '../components/Icons.jsx';
-// â”€â”€ Sub-components â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// -- Sub-components ------------------------------------------------------------
 
 function SectionCard({ title, icon: Icon, children }) {
   return (
@@ -39,7 +39,7 @@ function InfoRow({ label, value, mono }) {
         fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)',
         fontFamily: mono ? 'monospace' : undefined,
       }}>
-        {value ?? 'â€”'}
+        {value ?? '--'}
       </span>
     </div>
   );
@@ -199,16 +199,16 @@ function EvalConfigSection({ config, configLoading, isAdmin, onUpdate }) {
     <SectionCard title="Evaluation Configuration" icon={IconCpu}>
       {!isAdmin && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#FFF8E1', border: '1px solid #FFE082', borderRadius: 8, padding: '8px 12px', marginBottom: 12, fontSize: '0.78rem', color: '#795548' }}>
-          <IconLock size={14} /> Read-only — only Admins can change evaluation settings.
+          <IconLock size={14} /> Read-only -- only Admins can change evaluation settings.
         </div>
       )}
       {configLoading ? (
-        <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>Loading…</div>
+        <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>Loading...</div>
       ) : config ? (
         <>
           <ToggleRow
             label="Deterministic Rule Engine"
-            description="Keyword absence, keyword presence and pattern matching. The core compliance evaluation layer — always recommended."
+            description="Keyword absence, keyword presence and pattern matching. The core compliance evaluation layer -- always recommended."
             enabled={config.evaluation?.deterministicEnabled}
             onToggle={() => toggle('evaluation.deterministic.enabled', config.evaluation?.deterministicEnabled)}
             saving={saving === 'evaluation.deterministic.enabled'}
@@ -217,8 +217,8 @@ function EvalConfigSection({ config, configLoading, isAdmin, onUpdate }) {
           <ToggleRow
             label="LLM Contextual Evaluation"
             description={config.evaluation?.llmEnabled
-              ? 'Active — supplements deterministic rules with contextual AI analysis. Model: ' + (config.evaluation.llmModel || 'configured')
-              : 'Disabled — requires LLM_API_KEY environment variable to activate.'}
+              ? 'Active -- supplements deterministic rules with contextual AI analysis. Model: ' + (config.evaluation.llmModel || 'configured')
+              : 'Disabled -- requires LLM_API_KEY environment variable to activate.'}
             enabled={config.evaluation?.llmEnabled}
             onToggle={() => toggle('evaluation.llm.enabled', config.evaluation?.llmEnabled)}
             saving={saving === 'evaluation.llm.enabled'}
@@ -257,7 +257,7 @@ function EvalConfigSection({ config, configLoading, isAdmin, onUpdate }) {
   );
 }
 
-// â”€â”€ Profile Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// -- Profile Section -----------------------------------------------------------
 
 function ProfileSection({ user, isViewer, onNameUpdate }) {
   const [editingName, setEditingName] = useState(false);
@@ -377,7 +377,7 @@ function ProfileSection({ user, isViewer, onNameUpdate }) {
           ) : (
             <>
               <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-navy)' }}>
-                {user?.fullName || 'â€”'}
+                {user?.fullName || '--'}
               </span>
               {!isViewer && (
                 <button
@@ -472,7 +472,7 @@ function ProfileSection({ user, isViewer, onNameUpdate }) {
   );
 }
 
-// â”€â”€ Main Page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// -- Main Page -----------------------------------------------------------------
 
 export default function SettingsPage() {
   const { user, login } = useAuth();
@@ -544,14 +544,14 @@ export default function SettingsPage() {
         </div>
       )}
 
-      {/* Profile â€” everyone can view, non-viewers can edit */}
+      {/* Profile -- everyone can view, non-viewers can edit */}
       <ProfileSection
         user={localUser}
         isViewer={isViewer}
         onNameUpdate={handleNameUpdate}
       />
 
-      {/* System Health â€” always shown */}
+      {/* System Health -- always shown */}
       <SectionCard title="System Health" icon={IconDatabase}>
         {healthLoading ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--color-muted)', fontSize: '0.875rem' }}>
@@ -578,7 +578,7 @@ export default function SettingsPage() {
         <EvalConfigSection config={config} configLoading={configLoading} isAdmin={isAdmin} onUpdate={setConfig} />
       )}
 {/* Risk Thresholds */}
-      <SectionCard title="Risk Scoring" icon={Shield}>
+      <SectionCard title="Risk Scoring" icon={IconShieldCheck}>
         <p style={{ fontSize: '0.82rem', color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.6 }}>
           Violation severity weights and risk classification thresholds used by the evaluation pipeline.
         </p>
@@ -598,7 +598,7 @@ export default function SettingsPage() {
                 ].map(({ label, value, color, bg }) => (
                   <div key={label} style={{ padding: '10px 12px', borderRadius: 8, background: bg, textAlign: 'center' }}>
                     <div style={{ fontSize: '0.68rem', fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 4 }}>{label}</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color }}>{value ?? 'â€”'} pts</div>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color }}>{value ?? '--'} pts</div>
                   </div>
                 ))}
               </div>
@@ -608,10 +608,10 @@ export default function SettingsPage() {
               Score Bands
             </div>
             {[
-              { label: 'Low',      range: '0â€“19',   color: '#2E7D32', bg: '#E8F2E5' },
-              { label: 'Medium',   range: '20â€“49',  color: '#E65100', bg: '#FFF3E0' },
-              { label: 'High',     range: '50â€“79',  color: '#C62828', bg: '#FDE8E8' },
-              { label: 'Critical', range: '80â€“100', color: '#B71C1C', bg: '#FFEBEE' },
+              { label: 'Low',      range: '0--19',   color: '#2E7D32', bg: '#E8F2E5' },
+              { label: 'Medium',   range: '20--49',  color: '#E65100', bg: '#FFF3E0' },
+              { label: 'High',     range: '50--79',  color: '#C62828', bg: '#FDE8E8' },
+              { label: 'Critical', range: '80--100', color: '#B71C1C', bg: '#FFEBEE' },
             ].map(({ label, range, color, bg }) => (
               <div key={label} style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -627,10 +627,10 @@ export default function SettingsPage() {
         ) : (
           <>
             {[
-              { label: 'Low Risk',      range: '0 â€“ 19',   color: '#2E7D32', bg: 'var(--color-soft-green)' },
-              { label: 'Medium Risk',   range: '20 â€“ 49',  color: '#E65100', bg: '#FFF3E0' },
-              { label: 'High Risk',     range: '50 â€“ 79',  color: '#C62828', bg: '#FDE8E8' },
-              { label: 'Critical Risk', range: '80 â€“ 100', color: '#B71C1C', bg: '#FFEBEE' },
+              { label: 'Low Risk',      range: '0 -- 19',   color: '#2E7D32', bg: 'var(--color-soft-green)' },
+              { label: 'Medium Risk',   range: '20 -- 49',  color: '#E65100', bg: '#FFF3E0' },
+              { label: 'High Risk',     range: '50 -- 79',  color: '#C62828', bg: '#FDE8E8' },
+              { label: 'Critical Risk', range: '80 -- 100', color: '#B71C1C', bg: '#FFEBEE' },
             ].map(item => (
               <div key={item.label} style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -644,7 +644,7 @@ export default function SettingsPage() {
         )}
       </SectionCard>
 
-      {/* Role Permissions â€” admin only */}
+      {/* Role Permissions -- admin only */}
       {isAdmin && (
         <SectionCard title="Role Permissions" icon={Lock}>
           <p style={{ fontSize: '0.82rem', color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.6 }}>
@@ -666,22 +666,22 @@ export default function SettingsPage() {
               </thead>
               <tbody>
                 {[
-                  ['View calls & violations', 'âœ“', 'âœ“', 'âœ“'],
-                  ['View incidents',           'âœ“', 'âœ“', 'âœ“'],
-                  ['Update incident status',   'âœ“', 'âœ“', 'â€”'],
-                  ['Add notes to incidents',   'âœ“', 'âœ“', 'â€”'],
-                  ['View policies',            'âœ“', 'âœ“', 'âœ“'],
-                  ['Create / edit policies',   'âœ“', 'â€”', 'â€”'],
-                  ['Toggle policy on/off',     'âœ“', 'â€”', 'â€”'],
-                  ['View audit logs',          'âœ“', 'âœ“', 'â€”'],
-                  ['Access settings',          'âœ“', 'âœ“', 'â€”'],
-                  ['Run simulations',          'âœ“', 'â€”', 'â€”'],
+                  ['View calls & violations', 'oe"', 'oe"', 'oe"'],
+                  ['View incidents',           'oe"', 'oe"', 'oe"'],
+                  ['Update incident status',   'oe"', 'oe"', '--'],
+                  ['Add notes to incidents',   'oe"', 'oe"', '--'],
+                  ['View policies',            'oe"', 'oe"', 'oe"'],
+                  ['Create / edit policies',   'oe"', '--', '--'],
+                  ['Toggle policy on/off',     'oe"', '--', '--'],
+                  ['View audit logs',          'oe"', 'oe"', '--'],
+                  ['Access settings',          'oe"', 'oe"', '--'],
+                  ['Run simulations',          'oe"', '--', '--'],
                 ].map(([perm, admin, reviewer, viewer]) => (
                   <tr key={perm} style={{ borderBottom: '1px solid var(--color-border)' }}>
                     <td style={{ padding: '9px 12px', fontWeight: 500, color: 'var(--color-navy)' }}>{perm}</td>
-                    <td style={{ padding: '9px 12px', color: admin === 'âœ“' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{admin}</td>
-                    <td style={{ padding: '9px 12px', color: reviewer === 'âœ“' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{reviewer}</td>
-                    <td style={{ padding: '9px 12px', color: viewer === 'âœ“' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{viewer}</td>
+                    <td style={{ padding: '9px 12px', color: admin === 'oe"' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{admin}</td>
+                    <td style={{ padding: '9px 12px', color: reviewer === 'oe"' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{reviewer}</td>
+                    <td style={{ padding: '9px 12px', color: viewer === 'oe"' ? '#2E7D32' : '#C62828', fontWeight: 700 }}>{viewer}</td>
                   </tr>
                 ))}
               </tbody>

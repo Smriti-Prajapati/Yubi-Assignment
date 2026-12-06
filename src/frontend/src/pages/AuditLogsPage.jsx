@@ -22,7 +22,7 @@ function ActionBadge({ action }) {
       fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.4px', textTransform: 'uppercase',
       background: c.bg, color: c.color, whiteSpace: 'nowrap',
     }}>
-      {action || 'â€”'}
+      {action || '--'}
     </span>
   );
 }
@@ -165,19 +165,19 @@ export default function AuditLogsPage() {
                       <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
                         {log.timestamp || log.createdAt
                           ? new Date(log.timestamp || log.createdAt).toLocaleString()
-                          : 'â€”'}
+                          : '--'}
                       </td>
                       <td style={{ padding: '12px 16px' }}><ActionBadge action={log.action} /></td>
                       <td style={{ padding: '12px 16px', fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-navy)' }}>
-                        {log.username || log.userId || log.performedBy || 'â€”'}
+                        {log.username || log.userId || log.performedBy || '--'}
                       </td>
                       <td style={{ padding: '12px 16px', fontSize: '0.82rem', color: 'var(--color-muted)' }}>
-                        {log.resourceType || log.entityType || 'â€”'}
+                        {log.resourceType || log.entityType || '--'}
                       </td>
                       <td style={{ padding: '12px 16px', fontSize: '0.8rem', fontFamily: 'monospace', color: 'var(--color-coral)' }}>
                         {log.resourceId || log.entityId
                           ? String(log.resourceId || log.entityId).slice(-10)
-                          : 'â€”'}
+                          : '--'}
                       </td>
                       <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                         {log.details
